@@ -2,178 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-<!-- ============================================================
-     SEO — Yusuf Jamshed
-     ============================================================ -->
-<title>Study Planner — Syllabus PDF to Schedule | Yusuf Jamshed</title>
-<meta name="description" content="Yusuf Jamshed's Study Planner: upload your syllabus PDF and get an instant day-by-day study schedule. Free AI micro-tool by Yusuf Jamshed." />
-<meta name="keywords" content="Yusuf Jamshed, study planner, syllabus PDF, study schedule, AI micro-tool, student tool, exam planner" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Study Planner — Yusuf Jamshed</title>
+<meta name="description" content="Yusuf Jamshed's Study Planner: syllabus PDF or text to day-by-day study schedule with 3D liquid glass effect." />
 <meta name="author" content="Yusuf Jamshed" />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://yusufjamshed.github.io/study-planner/" />
+<meta name="theme-color" content="#050507" />
 
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Study Planner — Syllabus PDF to Schedule | Yusuf Jamshed" />
-<meta property="og:description" content="Upload your syllabus PDF → get a day-by-day study schedule. Free tool by Yusuf Jamshed." />
-<meta property="og:site_name" content="Yusuf Jamshed · AI Micro-Tools" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Study Planner — Yusuf Jamshed" />
-<meta name="twitter:description" content="Syllabus PDF → day-by-day schedule. Free tool by Yusuf Jamshed." />
-
+<!-- SEO JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Study Planner",
-  "description": "Upload your syllabus PDF and get a day-by-day study schedule.",
   "author": {
     "@type": "Person",
     "name": "Yusuf Jamshed",
     "email": "yusufjamshed4@gmail.com",
-    "url": "https://www.youtube.com/@yusufjamshed",
-    "sameAs": ["https://www.youtube.com/@yusufjamshed"]
+    "url": "https://www.youtube.com/@yusufjamshed"
   },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
 
-<!-- PDF.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
 <style>
-/* ============================================================
-   RESET
-   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --bg: #050507;
-  --bg-2: #0a0a12;
-  --surface: rgba(255,255,255,0.025);
-  --surface-2: rgba(255,255,255,0.05);
-  --border: rgba(255,255,255,0.08);
-  --border-hover: rgba(255,255,255,0.18);
-  --text: #f5f5f7;
-  --dim: #8b8b9a;
-  --faint: #55556a;
-  --accent: #8b5cf6;
+  --glass: rgba(18, 18, 28, 0.62);
+  --glass-2: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hi: rgba(255, 255, 255, 0.28);
+  --text: #f6f6fa;
+  --dim: #9a9ab0;
+  --faint: #5d5d75;
+  --accent: #a855f7;
   --accent-2: #06b6d4;
-  --accent-3: #ec4899;
+  --amber: #f59e0b;
   --success: #4ade80;
   --warn: #ffb347;
   --danger: #ff5c7c;
-  --grad: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
-  --grad-2: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  --grad-3: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
-  --radius: 16px;
-  --radius-sm: 12px;
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --grad: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  --grad-amber: linear-gradient(135deg, #f59e0b 0%, #a855f7 100%);
+  --radius: 20px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background: #050507;
   color: var(--text);
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* ============================================================
-   3D FLOATING BACKGROUND
+   3D LIQUID GLASS + RIPPLE CANVAS (fixed background)
    ============================================================ */
-.bg-orb {
+#fx-canvas {
   position: fixed;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
   pointer-events: none;
-  z-index: -1;
-  animation: orbFloat 14s ease-in-out infinite;
-}
-.bg-orb-1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -150px; }
-.bg-orb-2 { width: 400px; height: 400px; background: var(--accent-2); top: 40%; right: -120px; animation-delay: -5s; }
-.bg-orb-3 { width: 350px; height: 350px; background: var(--accent-3); bottom: -100px; left: 30%; animation-delay: -10s; }
-@keyframes orbFloat {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(30px, -40px) scale(1.15); }
 }
 
-/* Floating 3D shapes */
-.float-shape {
+/* Brightside-style top liquid meniscus wave */
+.liquid-wave {
   position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 150px;
+  z-index: 1;
   pointer-events: none;
-  z-index: -1;
-  opacity: 0.35;
+  opacity: 0.85;
+  overflow: hidden;
 }
-.float-shape-1 {
-  top: 15%; right: 8%;
-  width: 80px; height: 80px;
-  background: var(--grad);
-  border-radius: 20px;
-  transform: rotate(25deg);
-  animation: shapeFloat1 10s ease-in-out infinite;
-  box-shadow: 0 20px 60px rgba(139,92,246,0.4);
+.liquid-wave svg {
+  width: 200%;
+  height: 100%;
+  animation: waveSlide 9s linear infinite;
 }
-.float-shape-2 {
-  top: 60%; left: 5%;
-  width: 60px; height: 60px;
-  background: var(--grad-2);
-  border-radius: 50%;
-  animation: shapeFloat2 12s ease-in-out infinite;
-  box-shadow: 0 20px 60px rgba(236,72,153,0.4);
-}
-.float-shape-3 {
-  top: 80%; right: 15%;
-  width: 100px; height: 100px;
-  background: var(--grad-3);
-  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  animation: shapeFloat3 14s ease-in-out infinite;
-  box-shadow: 0 20px 80px rgba(6,182,212,0.4);
-}
-@keyframes shapeFloat1 {
-  0%, 100% { transform: rotate(25deg) translateY(0); }
-  50% { transform: rotate(35deg) translateY(-30px); }
-}
-@keyframes shapeFloat2 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(20px, -40px); }
-}
-@keyframes shapeFloat3 {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(-30px, -20px) rotate(45deg); }
+@keyframes waveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+/* Floating 3D glass shapes (CSS 3D preserve-3d) */
+.scene-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 1000px;
+}
+.glass-object {
+  position: absolute;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 -12px 24px rgba(168,85,247,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+}
+.glass-orb-1 {
+  width: 110px; height: 110px;
+  top: 14%; right: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(168,85,247,0.22) 45%, rgba(6,182,212,0.08) 80%);
+  animation: float3d 9s ease-in-out infinite;
+}
+.glass-orb-2 {
+  width: 76px; height: 76px;
+  top: 58%; left: 4%;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(245,158,11,0.28) 55%, rgba(168,85,247,0.1) 90%);
+  transform: rotate(28deg);
+  animation: float3d 11s ease-in-out infinite -3s;
+}
+.glass-orb-3 {
+  width: 130px; height: 90px;
+  bottom: 8%; right: 9%;
+  border-radius: 40px;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.32), rgba(6,182,212,0.22) 60%, rgba(0,0,0,0.1) 95%);
+  transform: rotate(-18deg);
+  animation: float3d 13s ease-in-out infinite -6s;
+}
+@keyframes float3d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg); }
+  50% { transform: translate3d(0, -26px, 30px) rotateY(18deg) rotateX(12deg); }
+}
 
 /* ============================================================
-   HEADER — Yusuf Jamshed branding
+   LAYOUT & GLASSMORPHIC HUD
    ============================================================ */
-header {
-  padding: 32px 24px 8px;
-  max-width: 960px;
-  margin: 0 auto;
+.wrap {
   position: relative;
   z-index: 5;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
 }
-.brand-row {
+
+header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
@@ -182,9 +166,8 @@ header {
   align-items: center;
   gap: 12px;
 }
-.brand-avatar {
-  width: 44px;
-  height: 44px;
+.avatar {
+  width: 44px; height: 44px;
   border-radius: 50%;
   background: var(--grad);
   display: grid;
@@ -192,125 +175,121 @@ header {
   font-weight: 800;
   font-size: 15px;
   color: #fff;
-  box-shadow: 0 8px 24px rgba(139,92,246,0.4);
-  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(168,85,247,0.45), inset 0 1px 0 rgba(255,255,255,0.5);
 }
-.brand-text { line-height: 1.2; }
 .brand-name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.brand-tag {
+.brand-sub {
   font-size: 11px;
   color: var(--dim);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
 }
-.social-links {
+.social-row {
   display: flex;
   gap: 8px;
-  align-items: center;
 }
 .social-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 8px 13px;
   border-radius: 999px;
-  background: var(--surface);
+  background: rgba(255,255,255,0.06);
   border: 1px solid var(--border);
   font-size: 12px;
   font-weight: 600;
   color: var(--dim);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
   transition: 0.2s;
 }
 .social-btn:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
-  background: var(--surface-2);
+  color: #fff;
+  border-color: var(--border-hi);
   transform: translateY(-2px);
 }
-.social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-.social-btn.youtube:hover { color: #ff0000; border-color: rgba(255,0,0,0.4); }
-.social-btn.email:hover { color: var(--accent-2); border-color: rgba(6,182,212,0.4); }
+.social-btn svg { width: 15px; height: 15px; }
+.social-btn.yt:hover { color: #ff3b30; border-color: rgba(255,59,48,0.5); }
+.social-btn.mail:hover { color: #06b6d4; border-color: rgba(6,182,212,0.5); }
 
-.page-title {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+.hero-head {
+  margin-bottom: 22px;
 }
-.page-subtitle {
+.hero-title {
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hero-title em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+  background: linear-gradient(135deg, #f59e0b, #a855f7 50%, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
   color: var(--dim);
   font-size: 14px;
-  max-width: 560px;
+  max-width: 580px;
 }
 
-/* ============================================================
-   MAIN — Steps
-   ============================================================ */
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  position: relative;
-  z-index: 5;
-}
-
+/* Steps — Liquid Glass Cards */
 .step {
-  background: rgba(20, 20, 30, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  margin-bottom: 16px;
   overflow: hidden;
-  transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
-  transform-style: preserve-3d;
+  box-shadow:
+    0 18px 50px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -1px 0 rgba(255,255,255,0.04);
+  transition: opacity 0.3s, transform 0.3s, border-color 0.3s;
 }
 .step:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  border-color: var(--border-hi);
 }
 .step.disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   pointer-events: none;
-  transform: scale(0.99);
+  transform: scale(0.992);
 }
 
 .step-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), transparent);
 }
 .step-num {
-  width: 30px;
-  height: 30px;
+  width: 28px; height: 28px;
   border-radius: 50%;
   background: var(--grad);
-  color: #fff;
   display: grid;
   place-items: center;
-  font-weight: 700;
-  font-size: 13px;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(139,92,246,0.4);
+  box-shadow: 0 4px 14px rgba(168,85,247,0.45);
 }
 .step.disabled .step-num {
-  background: var(--border);
+  background: rgba(255,255,255,0.1);
   color: var(--dim);
   box-shadow: none;
 }
@@ -319,88 +298,70 @@ main {
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 10px;
-  letter-spacing: -0.01em;
+  gap: 8px;
 }
 .badge {
-  background: var(--surface-2);
-  color: var(--dim);
+  background: rgba(255,255,255,0.09);
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 11px;
+  color: var(--dim);
   font-weight: 600;
 }
 
 .step-body {
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* ---------- Dropzone ---------- */
+/* Dropzone */
 .dropzone {
-  border: 2px dashed var(--border);
-  border-radius: var(--radius);
-  padding: 36px 20px;
+  border: 1.5px dashed rgba(255,255,255,0.22);
+  border-radius: 14px;
+  padding: 24px 16px;
   text-align: center;
-  transition: 0.25s;
   cursor: pointer;
-  background: rgba(255,255,255,0.015);
+  background: rgba(255,255,255,0.02);
+  transition: 0.25s;
 }
-.dropzone:hover,
-.dropzone.dragover {
-  border-color: var(--accent);
-  background: rgba(139,92,246,0.06);
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--accent-2);
+  background: rgba(6,182,212,0.08);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(139,92,246,0.15);
 }
-.dz-icon { font-size: 38px; margin-bottom: 10px; }
-.dz-text { font-size: 14px; }
-.dz-hint { font-size: 12px; color: var(--faint); margin-top: 6px; }
-
+.dz-icon { font-size: 32px; margin-bottom: 6px; }
+.dz-text { font-size: 14px; font-weight: 600; }
+.dz-hint { font-size: 12px; color: var(--faint); margin-top: 4px; }
 .link-btn {
+  color: var(--accent-2);
+  text-decoration: underline;
+  font-weight: 700;
   background: none;
   border: none;
-  color: var(--accent);
-  font-weight: 600;
   cursor: pointer;
   font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-family: inherit;
 }
-.link-btn:hover { color: var(--accent-2); }
 
-/* ---------- Inputs ---------- */
-textarea,
-input[type="number"],
-input[type="date"],
-input[type="text"] {
-  background: rgba(0,0,0,0.35);
+textarea, input[type="date"], input[type="number"], input[type="text"] {
+  width: 100%;
+  background: rgba(0,0,0,0.42);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 11px 13px;
   color: var(--text);
   font-family: inherit;
-  font-size: 13px;
-  width: 100%;
+  font-size: 13.5px;
   outline: none;
   transition: 0.2s;
 }
-textarea:focus,
-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(139,92,246,0.18);
+textarea:focus, input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.2);
 }
-textarea {
-  resize: vertical;
-  min-height: 110px;
-  line-height: 1.55;
-}
-textarea::placeholder { color: var(--faint); }
+textarea { min-height: 105px; resize: vertical; }
 
-/* ---------- Buttons ---------- */
 .row {
   display: flex;
   gap: 8px;
@@ -413,246 +374,203 @@ textarea::placeholder { color: var(--faint); }
   justify-content: center;
   gap: 8px;
   padding: 11px 18px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
+  border-radius: 11px;
   font-family: inherit;
-  transition: 0.2s;
-  border: 1px solid transparent;
-  background: var(--grad);
+  font-weight: 700;
+  font-size: 13px;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(139,92,246,0.3);
+  background: var(--grad);
+  border: 1px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(168,85,247,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: 0.2s;
 }
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(139,92,246,0.45);
+  box-shadow: 0 12px 28px rgba(168,85,247,0.55);
 }
 .btn:active { transform: translateY(0); }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn.ghost {
-  background: transparent;
+  background: rgba(255,255,255,0.05);
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: none;
 }
 .btn.ghost:hover {
-  background: var(--surface-2);
-  border-color: var(--border-hover);
-  box-shadow: none;
-  transform: translateY(-1px);
+  background: rgba(255,255,255,0.11);
+  border-color: var(--border-hi);
 }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* ---------- Status ---------- */
 .status {
   font-size: 12px;
+  min-height: 17px;
   color: var(--dim);
-  min-height: 18px;
-  padding-left: 4px;
 }
-.status.error { color: var(--danger); }
-.status.success { color: var(--success); }
+.status.success { color: var(--success); font-weight: 600; }
+.status.error { color: var(--danger); font-weight: 600; }
 
-/* ---------- Topics ---------- */
+/* Topics list */
 .topics {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 420px;
+  max-height: 340px;
   overflow-y: auto;
   padding-right: 4px;
 }
-.topics::-webkit-scrollbar { width: 6px; }
-.topics::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-
 .topic {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 8px;
-  border: 1px solid transparent;
-  transition: 0.15s;
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 9px;
 }
-.topic:hover {
-  border-color: var(--border);
-  background: rgba(255,255,255,0.05);
-}
-.topic .text {
+.topic input {
   flex: 1;
   background: transparent;
   border: none;
   color: var(--text);
-  font-family: inherit;
   font-size: 13px;
   outline: none;
   padding: 2px;
 }
-.topic .text:focus {
+.topic input:focus {
   background: rgba(0,0,0,0.35);
-  border-radius: 4px;
+  border-radius: 5px;
   padding: 4px 6px;
 }
 .topic .del {
-  background: transparent;
+  background: none;
   border: none;
-  color: var(--faint);
+  color: var(--dim);
+  font-size: 17px;
+  padding: 2px 7px;
+  border-radius: 5px;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 16px;
-  line-height: 1;
 }
 .topic .del:hover {
   color: var(--danger);
-  background: rgba(255,92,124,0.15);
+  background: rgba(255,92,124,0.16);
 }
 
-/* ---------- Form grid ---------- */
+/* Form grid */
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
 }
 .form-grid label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
   color: var(--dim);
-  font-weight: 600;
 }
 .form-grid label.check {
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  padding-top: 8px;
   cursor: pointer;
-  padding-top: 6px;
 }
 .form-grid label.check input {
-  width: auto;
-  cursor: pointer;
+  width: 17px;
+  height: 17px;
   accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
-}
-.form-grid label > span:first-child {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 11px;
-  color: var(--faint);
 }
 
-/* ---------- Plan summary ---------- */
+/* Plan stats & days */
 .plan-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
 }
 .stat {
-  background: rgba(255,255,255,0.03);
-  padding: 14px;
-  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 11px;
+  padding: 12px 8px;
   text-align: center;
-  border: 1px solid var(--border);
-  transition: 0.2s;
-}
-.stat:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
 }
 .stat-value {
-  font-size: 22px;
-  font-weight: 800;
-  background: var(--grad);
+  font-size: 20px;
+  font-weight: 900;
+  background: var(--grad-amber);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  letter-spacing: -0.02em;
 }
 .stat-label {
-  font-size: 11px;
-  color: var(--dim);
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 3px;
-  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--dim);
+  margin-top: 2px;
+  font-weight: 700;
 }
 
-/* ---------- Plan view ---------- */
 .plan {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 620px;
+  max-height: 520px;
   overflow-y: auto;
   padding-right: 4px;
 }
-.plan::-webkit-scrollbar { width: 6px; }
-.plan::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-
 .day {
-  background: rgba(255,255,255,0.03);
-  border-radius: 10px;
-  padding: 14px 16px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
   border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
   transition: 0.2s;
 }
-.day:hover { background: rgba(255,255,255,0.05); }
+.day:hover { background: rgba(255,255,255,0.06); }
 .day.revision { border-left-color: var(--warn); }
 .day.buffer { border-left-color: var(--success); }
-.day.done { opacity: 0.65; }
-.day.today {
-  box-shadow: 0 0 0 2px var(--accent), 0 8px 24px rgba(139,92,246,0.25);
-  background: rgba(139,92,246,0.06);
-}
+.day.today { box-shadow: 0 0 0 2px var(--accent-2); }
+.day.done { opacity: 0.68; }
 .day-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
-  gap: 10px;
+  margin-bottom: 6px;
 }
-.day-date {
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: -0.01em;
-}
+.day-date { font-weight: 700; font-size: 13px; }
 .day-tag {
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(139,92,246,0.18);
-  color: var(--accent);
-  font-weight: 700;
+  background: rgba(168,85,247,0.22);
+  color: #d8b4fe;
+  font-weight: 800;
 }
-.day.revision .day-tag {
-  background: rgba(255,179,71,0.18);
-  color: var(--warn);
-}
-.day.buffer .day-tag {
-  background: rgba(74,222,128,0.18);
-  color: var(--success);
-}
-.day-topics { display: flex; flex-direction: column; gap: 5px; }
+.day.revision .day-tag { background: rgba(255,179,71,0.22); color: var(--warn); }
+.day.buffer .day-tag { background: rgba(74,222,128,0.22); color: var(--success); }
+.day-topics { display: flex; flex-direction: column; gap: 4px; }
 .day-topic {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 13px;
   cursor: pointer;
-  padding: 3px 0;
-  color: var(--text);
 }
-.day-topic input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+.day-topic input {
+  width: 16px; height: 16px;
+  accent-color: var(--accent-2);
   cursor: pointer;
-  accent-color: var(--accent);
-  flex-shrink: 0;
 }
 .day-topic.checked .topic-text {
   text-decoration: line-through;
@@ -661,207 +579,163 @@ textarea::placeholder { color: var(--faint); }
 .day-hours {
   font-size: 11px;
   color: var(--faint);
-  margin-top: 8px;
-  font-weight: 500;
+  margin-top: 6px;
+  font-weight: 600;
 }
 
-/* ============================================================
-   FOOTER — Yusuf Jamshed
-   ============================================================ */
+/* Footer */
 footer {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 24px 60px;
-  position: relative;
-  z-index: 5;
+  margin-top: 24px;
 }
 .footer-card {
-  background: rgba(20, 20, 30, 0.6);
+  background: var(--glass);
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 20px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.14);
 }
 .footer-avatar {
-  width: 64px;
-  height: 64px;
+  width: 56px; height: 56px;
   border-radius: 50%;
   background: var(--grad);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 22px;
+  font-size: 20px;
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 12px 32px rgba(139,92,246,0.4);
+  box-shadow: 0 8px 24px rgba(168,85,247,0.4);
 }
-.footer-info { flex: 1; min-width: 240px; }
+.footer-info { flex: 1; min-width: 220px; }
 .footer-info h3 {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .footer-info p {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--dim);
-  line-height: 1.55;
-  margin-bottom: 14px;
+  margin: 4px 0 12px;
 }
-.footer-links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.footer-bottom-text {
+.footer-bottom {
   text-align: center;
   font-size: 12px;
   color: var(--faint);
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 640px) {
-  header { padding: 20px 16px 4px; }
-  .page-title { font-size: 22px; }
-  main { padding: 16px; }
-  .step-body { padding: 16px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .brand-row { gap: 12px; }
+@media (max-width: 600px) {
   .social-btn span { display: none; }
   .social-btn { padding: 8px; }
-  .float-shape-1 { width: 50px; height: 50px; }
-  .float-shape-2 { width: 40px; height: 40px; }
-  .float-shape-3 { width: 60px; height: 60px; }
+  .glass-orb-1 { width: 72px; height: 72px; }
+  .glass-orb-2 { width: 54px; height: 54px; }
+  .glass-orb-3 { width: 84px; height: 60px; }
 }
 
-/* ============================================================
-   PRINT
-   ============================================================ */
 @media print {
+  #fx-canvas, .liquid-wave, .scene-3d, header, footer,
+  .step:not(#step-4), .row { display: none !important; }
   body { background: #fff; color: #000; }
-  .bg-orb, .float-shape, header, footer,
-  .step:not(#step-4), .row, .step-head .badge { display: none !important; }
+  .wrap { max-width: 100%; padding: 0; }
   .step, .step.disabled {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    border: none;
-    background: #fff;
-    box-shadow: none;
+    opacity: 1 !important; pointer-events: auto !important;
+    background: #fff; border: 1px solid #ccc; box-shadow: none;
     backdrop-filter: none;
   }
-  .step-head { border-bottom: 1px solid #ccc; }
-  .step-num { background: #000; color: #fff; box-shadow: none; }
   .plan { max-height: none; overflow: visible; }
-  .day {
-    background: #f5f5f5;
-    color: #000;
-    page-break-inside: avoid;
-    border-left-width: 3px;
-  }
-  .day-tag { background: #ddd !important; color: #000 !important; }
-  .stat { background: #f5f5f5; }
-  .stat-value {
-    color: #000;
-    -webkit-text-fill-color: #000;
-    background: none;
-  }
-  .day-topic.checked .topic-text { color: #666; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  .day { background: #f6f6f6; color: #000; page-break-inside: avoid; }
+  .stat-value { -webkit-text-fill-color: #000; background: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     3D FLOATING BACKGROUND
-     ============================================================ -->
-<div class="bg-orb bg-orb-1"></div>
-<div class="bg-orb bg-orb-2"></div>
-<div class="bg-orb bg-orb-3"></div>
-<div class="float-shape float-shape-1"></div>
-<div class="float-shape float-shape-2"></div>
-<div class="float-shape float-shape-3"></div>
+<!-- 1. REAL-TIME WEBGL / 2D LIQUID GLASS + TOUCH RIPPLE CANVAS -->
+<canvas id="fx-canvas"></canvas>
 
-<!-- ============================================================
-     HEADER — Yusuf Jamshed branding
-     ============================================================ -->
-<header>
-  <div class="brand-row">
+<!-- 2. BRIGHTSIDE-STYLE TOP LIQUID WAVE -->
+<div class="liquid-wave" aria-hidden="true">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,40 C150,95 300,5 450,55 C600,105 750,15 900,60 C1050,105 1150,25 1200,45 L1200,0 L0,0 Z" fill="url(#lg1)"/>
+    <path d="M0,65 C180,20 360,105 540,55 C720,5 900,90 1080,45 C1140,30 1180,50 1200,60 L1200,0 L0,0 Z" fill="rgba(255,255,255,0.08)"/>
+  </svg>
+</div>
+
+<!-- 3. FLOATING 3D GLASS OBJECTS -->
+<div class="scene-3d" aria-hidden="true">
+  <div class="glass-object glass-orb-1"></div>
+  <div class="glass-object glass-orb-2"></div>
+  <div class="glass-object glass-orb-3"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
     <div class="brand">
-      <div class="brand-avatar">YJ</div>
-      <div class="brand-text">
+      <div class="avatar">YJ</div>
+      <div>
         <div class="brand-name">Yusuf Jamshed</div>
-        <div class="brand-tag">AI Micro-Tools</div>
+        <div class="brand-sub">AI Micro-Tools</div>
       </div>
     </div>
-    <div class="social-links">
-      <a href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener" class="social-btn youtube" title="YouTube · @yusufjamshed">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-        </svg>
+    <div class="social-row">
+      <a class="social-btn yt" href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg>
         <span>YouTube</span>
       </a>
-      <a href="mailto:yusufjamshed4@gmail.com" class="social-btn email" title="Email · yusufjamshed4@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <path d="M22 6l-10 7L2 6"/>
-        </svg>
+      <a class="social-btn mail" href="mailto:yusufjamshed4@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
         <span>Email</span>
       </a>
     </div>
+  </header>
+
+  <!-- HERO HEAD -->
+  <div class="hero-head">
+    <h1 class="hero-title">Study Planner <em>poured slow.</em></h1>
+    <p class="hero-sub">Paste syllabus ya upload PDF — instant day-by-day schedule + progress tracking. Touch anywhere on screen for 3D water ripple.</p>
   </div>
-  <h1 class="page-title">📚 Study Planner</h1>
-  <p class="page-subtitle">Upload your syllabus PDF → get a day-by-day study schedule. Everything runs in your browser — your files never leave your device.</p>
-</header>
 
-<!-- ============================================================
-     MAIN — 4 steps
-     ============================================================ -->
-<main>
-
-  <!-- STEP 1: Upload -->
-  <div class="step" id="step-1">
+  <!-- STEP 1 -->
+  <section class="step" id="step-1">
     <div class="step-head">
       <span class="step-num">1</span>
-      <h2>Upload syllabus</h2>
+      <h2>Upload syllabus or paste text</h2>
     </div>
     <div class="step-body">
       <div class="dropzone" id="dropzone">
         <div class="dz-icon">📄</div>
-        <div class="dz-text">Drop PDF here or <button class="link-btn" id="choose-btn" type="button">browse files</button></div>
-        <div class="dz-hint">or paste syllabus text below</div>
-        <input type="file" id="pdf-input" accept="application/pdf" hidden>
+        <div class="dz-text">Drop syllabus PDF here or <button type="button" class="link-btn" id="browse-btn">browse files</button></div>
+        <div class="dz-hint">PDF parses automatically · or paste text below</div>
+        <input type="file" id="pdf-input" accept="application/pdf" hidden />
       </div>
-      <textarea id="paste-input" placeholder="Paste your syllabus text here..." rows="6"></textarea>
+      <textarea id="paste-input" placeholder="Paste syllabus text here... (e.g., Unit 1: Introduction to AI ...)"></textarea>
       <div class="row">
-        <button class="btn" id="extract-btn">Extract Topics</button>
-        <button class="btn ghost" id="sample-btn">Try sample</button>
+        <button type="button" class="btn" id="extract-btn">⚡ Extract Topics</button>
+        <button type="button" class="btn ghost" id="sample-btn">✨ Try sample</button>
       </div>
       <div class="status" id="extract-status"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- STEP 2: Review topics -->
-  <div class="step disabled" id="step-2">
+  <!-- STEP 2 -->
+  <section class="step disabled" id="step-2">
     <div class="step-head">
       <span class="step-num">2</span>
       <h2>Review topics <span class="badge" id="topic-count">0</span></h2>
@@ -869,50 +743,35 @@ footer {
     <div class="step-body">
       <div class="topics" id="topics-list"></div>
       <div class="row">
-        <button class="btn ghost" id="add-topic-btn">+ Add topic</button>
-        <button class="btn" id="next-btn" disabled>Next: Configure →</button>
+        <button type="button" class="btn ghost" id="add-btn">+ Add topic</button>
+        <button type="button" class="btn" id="next-btn" disabled>Next: Configure →</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- STEP 3: Configure -->
-  <div class="step disabled" id="step-3">
+  <!-- STEP 3 -->
+  <section class="step disabled" id="step-3">
     <div class="step-head">
       <span class="step-num">3</span>
       <h2>Configure plan</h2>
     </div>
     <div class="step-body">
       <div class="form-grid">
-        <label>
-          <span>Start date</span>
-          <input type="date" id="start-date">
-        </label>
-        <label>
-          <span>End date (exam)</span>
-          <input type="date" id="end-date">
-        </label>
-        <label>
-          <span>Hours per day</span>
-          <input type="number" id="hours-day" value="2" min="0.5" max="12" step="0.5">
-        </label>
-        <label class="check">
-          <input type="checkbox" id="include-revision" checked>
-          <span>Include revision days</span>
-        </label>
-        <label class="check">
-          <input type="checkbox" id="include-buffer" checked>
-          <span>Include buffer days</span>
-        </label>
+        <label>Start date <input type="date" id="start-date" /></label>
+        <label>End date (exam) <input type="date" id="end-date" /></label>
+        <label>Hours per day <input type="number" id="hours-day" value="2" min="0.5" max="12" step="0.5" /></label>
+        <label class="check"><input type="checkbox" id="include-revision" checked /> Include revision days</label>
+        <label class="check"><input type="checkbox" id="include-buffer" checked /> Include buffer days</label>
       </div>
       <div class="row">
-        <button class="btn" id="generate-btn">Generate Plan</button>
+        <button type="button" class="btn" id="generate-btn">🚀 Generate Plan</button>
       </div>
       <div class="status" id="plan-status"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- STEP 4: Plan -->
-  <div class="step disabled" id="step-4">
+  <!-- STEP 4 -->
+  <section class="step disabled" id="step-4">
     <div class="step-head">
       <span class="step-num">4</span>
       <h2>Your plan</h2>
@@ -921,76 +780,175 @@ footer {
       <div class="plan-summary" id="plan-summary"></div>
       <div class="plan" id="plan-view"></div>
       <div class="row">
-        <button class="btn ghost" id="print-btn">🖨️ Print / Save as PDF</button>
-        <button class="btn ghost" id="reset-btn">Start over</button>
+        <button type="button" class="btn ghost" id="print-btn">🖨️ Print / Save as PDF</button>
+        <button type="button" class="btn ghost" id="reset-btn">Start over</button>
       </div>
     </div>
-  </div>
+  </section>
 
-</main>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-card">
+      <div class="footer-avatar">YJ</div>
+      <div class="footer-info">
+        <h3>Yusuf Jamshed</h3>
+        <p>Aspiring AI engineer building micro-tools that prove shipping &gt; theory. Follow on YouTube for build logs &amp; AI tutorials.</p>
+        <div class="social-row">
+          <a class="social-btn yt" href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg>
+            <span>@yusufjamshed</span>
+          </a>
+          <a class="social-btn mail" href="mailto:yusufjamshed4@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            <span>yusufjamshed4@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Yusuf Jamshed · Built for students</div>
+  </footer>
+
+</div>
 
 <!-- ============================================================
-     FOOTER — Yusuf Jamshed
+     JAVASCRIPT — 100% SELF-CONTAINED (NO CDN CRASH POSSIBLE)
      ============================================================ -->
-<footer>
-  <div class="footer-card">
-    <div class="footer-avatar">YJ</div>
-    <div class="footer-info">
-      <h3>Yusuf Jamshed</h3>
-      <p>Aspiring AI engineer building micro-tools that prove shipping &gt; theory. Follow along on YouTube for build logs, tutorials, and AI engineering content.</p>
-      <div class="footer-links">
-        <a href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener" class="social-btn youtube">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-          <span>@yusufjamshed</span>
-        </a>
-        <a href="mailto:yusufjamshed4@gmail.com" class="social-btn email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="M22 6l-10 7L2 6"/>
-          </svg>
-          <span>yusufjamshed4@gmail.com</span>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom-text">© 2026 Yusuf Jamshed </div>
-</footer>
-
 <script>
-/* ============================================================
-   PDF.js worker
-   ============================================================ */
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-}
+(function () {
+  'use strict';
 
-/* ============================================================
-   State
-   ============================================================ */
-const state = { topics: [], plan: [] };
+  /* ---------- 1. REAL-TIME LIQUID GLASS + TOUCH RIPPLE ENGINE ---------- */
+  function initLiquidFX() {
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-/* ============================================================
-   DOM
-   ============================================================ */
-const $ = id => document.getElementById(id);
-const step1 = $('step-1'), step2 = $('step-2'), step3 = $('step-3'), step4 = $('step-4');
-const dropzone = $('dropzone'), pdfInput = $('pdf-input'), pasteInput = $('paste-input');
-const extractBtn = $('extract-btn'), sampleBtn = $('sample-btn'), extractStatus = $('extract-status');
-const topicsList = $('topics-list'), topicCount = $('topic-count');
-const addTopicBtn = $('add-topic-btn'), nextBtn = $('next-btn');
-const startDate = $('start-date'), endDate = $('end-date'), hoursDay = $('hours-day');
-const includeRevision = $('include-revision'), includeBuffer = $('include-buffer');
-const generateBtn = $('generate-btn'), planStatus = $('plan-status');
-const planSummary = $('plan-summary'), planView = $('plan-view');
-const printBtn = $('print-btn'), resetBtn = $('reset-btn');
+    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const ripples = [];
+    const orbs = [
+      { x: 0.18, y: 0.22, r: 190, c1: 'rgba(168,85,247,0.28)', c2: 'rgba(6,182,212,0.06)', sx: 0.14, sy: 0.11, ph: 0 },
+      { x: 0.82, y: 0.35, r: 230, c1: 'rgba(245,158,11,0.24)', c2: 'rgba(168,85,247,0.06)', sx: 0.11, sy: 0.16, ph: 2 },
+      { x: 0.50, y: 0.80, r: 210, c1: 'rgba(6,182,212,0.24)', c2: 'rgba(236,72,153,0.06)', sx: 0.16, sy: 0.10, ph: 4 }
+    ];
+    const kois = [
+      { x: 0.72, y: 0.48, a: 0, sp: 0.0045, rad: 140, col: 'rgba(255,255,255,0.14)' },
+      { x: 0.28, y: 0.62, a: 2.1, sp: 0.0038, rad: 170, col: 'rgba(245,158,11,0.14)' }
+    ];
 
-/* ============================================================
-   Sample syllabus
-   ============================================================ */
-const SAMPLE = `Unit 1: Introduction to Artificial Intelligence
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function addRipple(x, y) {
+      ripples.push({ x, y, r: 4, max: 150 + Math.random() * 60, alpha: 0.55, speed: 2.6 });
+      if (ripples.length > 18) ripples.shift();
+    }
+
+    // Touch / click anywhere creates Kaito-style water ripples
+    window.addEventListener('pointerdown', e => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      addRipple(e.clientX, e.clientY);
+    }, { passive: true });
+
+    let t = 0;
+    function draw() {
+      t += 0.014;
+
+      // Deep base
+      ctx.clearRect(0, 0, W, H);
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#0a0912');
+      bgGrad.addColorStop(0.45, '#070710');
+      bgGrad.addColorStop(1, '#050507');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Floating 3D-like liquid orbs
+      for (const o of orbs) {
+        const ox = (o.x + Math.sin(t * o.sx + o.ph) * 0.07) * W;
+        const oy = (o.y + Math.cos(t * o.sy + o.ph) * 0.07) * H;
+        const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, o.r);
+        g.addColorStop(0, o.c1);
+        g.addColorStop(1, o.c2);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(ox, oy, o.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Floating koi-like 3D glass ribbons
+      for (const k of kois) {
+        k.a += k.sp;
+        const cx = (k.x + Math.cos(k.a) * 0.16) * W;
+        const cy = (k.y + Math.sin(k.a * 1.3) * 0.14) * H;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(k.a * 2.2);
+        ctx.fillStyle = k.col;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 52, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-48, 0);
+        ctx.lineTo(-76, -18);
+        ctx.lineTo(-76, 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Water ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += rp.speed;
+        rp.alpha *= 0.965;
+        if (rp.r > rp.max || rp.alpha < 0.015) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(165, 243, 252, ${rp.alpha})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, Math.max(0, rp.r - 14), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha * 0.45})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+  initLiquidFX();
+
+  /* ---------- 2. STATE & DOM ---------- */
+  const $ = id => document.getElementById(id);
+  const state = { topics: [], plan: [] };
+
+  const step1 = $('step-1'), step2 = $('step-2'), step3 = $('step-3'), step4 = $('step-4');
+  const dropzone = $('dropzone'), pdfInput = $('pdf-input'), pasteInput = $('paste-input');
+  const extractBtn = $('extract-btn'), sampleBtn = $('sample-btn'), extractStatus = $('extract-status');
+  const topicsList = $('topics-list'), topicCount = $('topic-count');
+  const addBtn = $('add-btn'), nextBtn = $('next-btn');
+  const startDate = $('start-date'), endDate = $('end-date'), hoursDay = $('hours-day');
+  const includeRevision = $('include-revision'), includeBuffer = $('include-buffer');
+  const generateBtn = $('generate-btn'), planStatus = $('plan-status');
+  const planSummary = $('plan-summary'), planView = $('plan-view');
+  const printBtn = $('print-btn'), resetBtn = $('reset-btn');
+
+  const SAMPLE = `Unit 1: Introduction to Artificial Intelligence
 1.1 What is AI
 1.2 History and evolution of AI
 1.3 Types of AI: narrow, general, super
@@ -1028,289 +986,392 @@ Unit 6: AI Ethics and Safety
 6.2 Privacy considerations
 6.3 Responsible AI principles`;
 
-/* ============================================================
-   PDF text extraction
-   ============================================================ */
-async function extractPdfText(file) {
-  if (!window.pdfjsLib) throw new Error('PDF library failed to load (check your internet).');
-  const buf = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-  let text = '';
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const page = await pdf.getPage(i);
-    const content = await page.getTextContent();
-    text += content.items.map(it => it.str).join(' ') + '\n';
+  /* ---------- 3. TOPIC PARSER ---------- */
+  function parseTopics(text) {
+    if (!text) return [];
+    let t = text.replace(/\r\n?/g, '\n');
+    t = t.replace(/Page\s+\d+\s*(of\s+\d+)?/gi, '\n');
+    t = t.replace(/^\s*\d+\s*$/gm, '');
+
+    const lines = t.split('\n').map(l => l.trim()).filter(l => l.length > 2);
+    const topics = [];
+    const seen = new Set();
+    const sectionRe = /^(unit|chapter|module|part|section|topic|week)\s+[\dIVXivx]+[\s:.\-–—]+/i;
+    const bulletRe = /^([•●○▪▫■□►▶▸➤➢✓✔]|[-*]|\d+[\.\)]|[a-z][\.\)])\s+/i;
+    const skipRe = /^(syllabus|curriculum|course|subject|total|marks|credits|hours|semester|branch|year|name|roll|student|paper|code|title|duration|exam|note|reference|textbook|books?|recommended)\b/i;
+
+    for (const raw of lines) {
+      if (raw.length < 4 || raw.length > 240) continue;
+      if (skipRe.test(raw)) continue;
+      if (/^(unit|chapter|module|part|section)\s+[\dIVXivx]+\s*$/i.test(raw)) continue;
+
+      let line = raw.replace(sectionRe, '').replace(bulletRe, '').trim();
+      line = line.replace(/[;:,]+$/, '').trim();
+      if (line.length < 3) continue;
+
+      const key = line.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      topics.push({ text: line });
+    }
+    return topics;
   }
-  return text;
-}
 
-/* ============================================================
-   Topic parsing
-   ============================================================ */
-function parseTopics(text) {
-  if (!text) return [];
-  let t = text.replace(/\r\n?/g, '\n');
-  t = t.replace(/Page\s+\d+\s*(of\s+\d+)?/gi, '\n');
-  t = t.replace(/^\s*\d+\s*$/gm, '');
+  /* ---------- 4. RENDER TOPICS ---------- */
+  function renderTopics() {
+    topicsList.innerHTML = '';
+    if (!state.topics.length) {
+      topicsList.innerHTML = '<div style="color:var(--dim);text-align:center;padding:18px;font-size:13px">No topics yet. Add one below or click Try sample.</div>';
+    }
+    state.topics.forEach((tp, i) => {
+      const row = document.createElement('div');
+      row.className = 'topic';
 
-  const lines = t.split('\n').map(l => l.trim()).filter(l => l.length > 2);
-  const topics = [];
-  const seen = new Set();
-  const sectionRe = /^(unit|chapter|module|part|section|topic|week)\s+[\dIVXivx]+[\s:.\-–—]+/i;
-  const bulletRe = /^([•●○▪▫■□►▶▸➤➢✓✔]|[-*]|\d+[\.\)]|[a-z][\.\)])\s+/i;
-  const skipRe = /^(syllabus|curriculum|course|subject|total|marks|credits|hours|semester|branch|year|name|roll|student|paper|code|title|duration|exam|note|reference|textbook|books?|recommended)\b/i;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = tp.text;
+      inp.addEventListener('input', () => {
+        state.topics[i].text = inp.value;
+        saveState();
+      });
 
-  for (const raw of lines) {
-    if (raw.length < 4 || raw.length > 250) continue;
-    if (skipRe.test(raw)) continue;
-    if (/^(unit|chapter|module|part|section)\s+[\dIVXivx]+\s*$/i.test(raw)) continue;
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        state.topics.splice(i, 1);
+        renderTopics();
+        saveState();
+      });
 
-    let line = raw.replace(sectionRe, '').replace(bulletRe, '').trim();
-    line = line.replace(/[;:,]+$/, '').trim();
-    if (line.length < 3) continue;
-
-    const key = line.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    topics.push({ text: line });
-  }
-  return topics;
-}
-
-/* ============================================================
-   Render topics
-   ============================================================ */
-function renderTopics() {
-  topicsList.innerHTML = '';
-  if (!state.topics.length) {
-    topicsList.innerHTML =
-      '<div style="color:var(--dim);text-align:center;padding:20px;font-size:13px">No topics yet. Add one below or re-extract.</div>';
-  }
-  state.topics.forEach((t, i) => {
-    const row = document.createElement('div');
-    row.className = 'topic';
-
-    const inp = document.createElement('input');
-    inp.className = 'text';
-    inp.value = t.text;
-    inp.addEventListener('input', () => { state.topics[i].text = inp.value; saveState(); });
-
-    const del = document.createElement('button');
-    del.className = 'del';
-    del.type = 'button';
-    del.textContent = '×';
-    del.title = 'Remove';
-    del.addEventListener('click', () => {
-      state.topics.splice(i, 1);
-      renderTopics();
-      saveState();
+      row.appendChild(inp);
+      row.appendChild(del);
+      topicsList.appendChild(row);
     });
-
-    row.appendChild(inp);
-    row.appendChild(del);
-    topicsList.appendChild(row);
-  });
-  topicCount.textContent = state.topics.length;
-  nextBtn.disabled = state.topics.length === 0;
-}
-
-/* ============================================================
-   Plan generation
-   ============================================================ */
-function generatePlan(topics, startStr, endStr, hours, opts) {
-  if (!topics.length) return { error: 'No topics to plan.' };
-  const start = new Date(startStr + 'T00:00:00');
-  const end = new Date(endStr + 'T00:00:00');
-  if (isNaN(start.getTime()) || isNaN(end.getTime())) return { error: 'Please pick valid start and end dates.' };
-  if (end < start) return { error: 'End date must be on or after start date.' };
-
-  const totalDays = Math.floor((end - start) / 86400000) + 1;
-  if (totalDays < 1) return { error: 'Date range is too short.' };
-
-  let bufferDays = 0, revisionDays = 0;
-  if (opts.buffer && totalDays >= 5) bufferDays = Math.min(2, Math.max(1, Math.floor(totalDays * 0.05)));
-  if (opts.revision && totalDays >= 5) revisionDays = Math.min(3, Math.max(1, Math.floor(totalDays * 0.1)));
-
-  let studyDays = totalDays - bufferDays - revisionDays;
-  if (studyDays < 1) studyDays = 1;
-
-  const plan = [];
-  const perDay = Math.ceil(topics.length / studyDays);
-  let idx = 0;
-
-  for (let i = 0; i < studyDays; i++) {
-    const d = new Date(start);
-    d.setDate(d.getDate() + i);
-    const slice = topics.slice(idx, idx + perDay);
-    idx += perDay;
-    if (!slice.length) continue;
-    plan.push({
-      date: d.toISOString().slice(0, 10),
-      type: 'study',
-      topics: slice.map(t => ({ text: t.text, done: false })),
-      hours
-    });
+    topicCount.textContent = state.topics.length;
+    nextBtn.disabled = state.topics.length === 0;
   }
 
-  for (let i = 0; i < revisionDays; i++) {
-    const d = new Date(start);
-    d.setDate(d.getDate() + studyDays + i);
-    plan.push({ date: d.toISOString().slice(0, 10), type: 'revision', topics: [], hours });
-  }
+  /* ---------- 5. PLAN GENERATOR ---------- */
+  function generatePlan(topics, startStr, endStr, hours, opts) {
+    if (!topics.length) return { error: 'No topics to plan.' };
+    const start = new Date(startStr + 'T00:00:00');
+    const end = new Date(endStr + 'T00:00:00');
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) return { error: 'Please pick valid start and end dates.' };
+    if (end < start) return { error: 'End date must be on or after start date.' };
 
-  for (let i = 0; i < bufferDays; i++) {
-    const d = new Date(start);
-    d.setDate(d.getDate() + studyDays + revisionDays + i);
-    plan.push({ date: d.toISOString().slice(0, 10), type: 'buffer', topics: [], hours });
-  }
+    const totalDays = Math.floor((end - start) / 86400000) + 1;
+    if (totalDays < 1) return { error: 'Date range is too short.' };
 
-  return { plan };
-}
+    let bufferDays = 0, revisionDays = 0;
+    if (opts.buffer && totalDays >= 5) bufferDays = Math.min(2, Math.max(1, Math.floor(totalDays * 0.05)));
+    if (opts.revision && totalDays >= 5) revisionDays = Math.min(3, Math.max(1, Math.floor(totalDays * 0.1)));
 
-/* ============================================================
-   Render plan
-   ============================================================ */
-function renderPlan() {
-  if (!state.plan.length) return;
-  const today = new Date().toISOString().slice(0, 10);
+    let studyDays = totalDays - bufferDays - revisionDays;
+    if (studyDays < 1) studyDays = 1;
 
-  const studyCount = state.plan.filter(d => d.type === 'study').length;
-  const totalTopics = state.plan.reduce((s, d) => s + d.topics.length, 0);
-  const doneTopics = state.plan.reduce((s, d) => s + d.topics.filter(t => t.done).length, 0);
-  const totalHours = state.plan.reduce((s, d) => s + d.hours, 0);
+    const plan = [];
+    const perDay = Math.ceil(topics.length / studyDays);
+    let idx = 0;
 
-  planSummary.innerHTML = `
-    <div class="stat"><div class="stat-value">${studyCount}</div><div class="stat-label">Study days</div></div>
-    <div class="stat"><div class="stat-value">${totalTopics}</div><div class="stat-label">Topics</div></div>
-    <div class="stat"><div class="stat-value">${doneTopics}/${totalTopics}</div><div class="stat-label">Done</div></div>
-    <div class="stat"><div class="stat-value">${totalHours}h</div><div class="stat-label">Total</div></div>
-  `;
-
-  const scroll = planView.scrollTop;
-  planView.innerHTML = '';
-
-  state.plan.forEach((day, di) => {
-    const d = new Date(day.date + 'T00:00:00');
-    const dayEl = document.createElement('div');
-    dayEl.className = 'day ' + day.type;
-    if (day.date === today) dayEl.classList.add('today');
-    if (day.type === 'study' && day.topics.length && day.topics.every(t => t.done)) dayEl.classList.add('done');
-
-    const dateStr = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-    const tag = day.type === 'study' ? 'Study' : day.type === 'revision' ? 'Revision' : 'Buffer';
-
-    let topicsHtml;
-    if (day.type === 'study') {
-      topicsHtml = '<div class="day-topics">' + day.topics.map((t, ti) => `
-        <label class="day-topic ${t.done ? 'checked' : ''}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} data-di="${di}" data-ti="${ti}">
-          <span class="topic-text">${escapeHtml(t.text)}</span>
-        </label>
-      `).join('') + '</div>';
-    } else if (day.type === 'revision') {
-      topicsHtml = '<div style="font-size:12px;color:var(--dim)">Review everything covered so far. Redo weak topics. Practice problems.</div>';
-    } else {
-      topicsHtml = '<div style="font-size:12px;color:var(--dim)">Catch-up day — buffer for anything that slipped.</div>';
+    for (let i = 0; i < studyDays; i++) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + i);
+      const slice = topics.slice(idx, idx + perDay);
+      idx += perDay;
+      if (!slice.length) continue;
+      plan.push({
+        date: d.toISOString().slice(0, 10),
+        type: 'study',
+        topics: slice.map(x => ({ text: x.text, done: false })),
+        hours
+      });
     }
 
-    dayEl.innerHTML = `
-      <div class="day-head">
-        <span class="day-date">${dateStr}</span>
-        <span class="day-tag">${tag}</span>
-      </div>
-      ${topicsHtml}
-      <div class="day-hours">⏱ ${day.hours}h</div>
-    `;
-    planView.appendChild(dayEl);
-  });
+    for (let i = 0; i < revisionDays; i++) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + studyDays + i);
+      plan.push({ date: d.toISOString().slice(0, 10), type: 'revision', topics: [], hours });
+    }
 
-  planView.querySelectorAll('.day-topic input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      const di = +cb.dataset.di, ti = +cb.dataset.ti;
-      state.plan[di].topics[ti].done = cb.checked;
-      saveState();
-      renderPlan();
+    for (let i = 0; i < bufferDays; i++) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + studyDays + revisionDays + i);
+      plan.push({ date: d.toISOString().slice(0, 10), type: 'buffer', topics: [], hours });
+    }
+
+    return { plan };
+  }
+
+  /* ---------- 6. RENDER PLAN ---------- */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+  }
+
+  function renderPlan() {
+    if (!state.plan.length) return;
+    const today = new Date().toISOString().slice(0, 10);
+
+    const studyCount = state.plan.filter(d => d.type === 'study').length;
+    const totalTopics = state.plan.reduce((s, d) => s + d.topics.length, 0);
+    const doneTopics = state.plan.reduce((s, d) => s + d.topics.filter(x => x.done).length, 0);
+    const totalHours = state.plan.reduce((s, d) => s + d.hours, 0);
+
+    planSummary.innerHTML =
+      '<div class="stat"><div class="stat-value">' + studyCount + '</div><div class="stat-label">Study days</div></div>' +
+      '<div class="stat"><div class="stat-value">' + totalTopics + '</div><div class="stat-label">Topics</div></div>' +
+      '<div class="stat"><div class="stat-value">' + doneTopics + '/' + totalTopics + '</div><div class="stat-label">Done</div></div>' +
+      '<div class="stat"><div class="stat-value">' + totalHours + 'h</div><div class="stat-label">Total</div></div>';
+
+    planView.innerHTML = '';
+    state.plan.forEach((day, di) => {
+      const d = new Date(day.date + 'T00:00:00');
+      const dayEl = document.createElement('div');
+      dayEl.className = 'day ' + day.type;
+      if (day.date === today) dayEl.classList.add('today');
+      if (day.type === 'study' && day.topics.length && day.topics.every(x => x.done)) dayEl.classList.add('done');
+
+      const dateStr = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      const tag = day.type === 'study' ? 'Study' : day.type === 'revision' ? 'Revision' : 'Buffer';
+
+      let bodyHtml = '';
+      if (day.type === 'study') {
+        bodyHtml = '<div class="day-topics">' + day.topics.map((x, ti) =>
+          '<label class="day-topic ' + (x.done ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (x.done ? 'checked' : '') + ' data-di="' + di + '" data-ti="' + ti + '">' +
+            '<span class="topic-text">' + escapeHtml(x.text) + '</span>' +
+          '</label>'
+        ).join('') + '</div>';
+      } else if (day.type === 'revision') {
+        bodyHtml = '<div style="font-size:12px;color:var(--dim)">Review everything covered so far. Redo weak topics & practice problems.</div>';
+      } else {
+        bodyHtml = '<div style="font-size:12px;color:var(--dim)">Catch-up / buffer day for anything that slipped.</div>';
+      }
+
+      dayEl.innerHTML =
+        '<div class="day-head"><span class="day-date">' + dateStr + '</span><span class="day-tag">' + tag + '</span></div>' +
+        bodyHtml +
+        '<div class="day-hours">⏱ ' + day.hours + 'h</div>';
+
+      planView.appendChild(dayEl);
     });
+
+    planView.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const di = +cb.dataset.di, ti = +cb.dataset.ti;
+        state.plan[di].topics[ti].done = cb.checked;
+        saveState();
+        renderPlan();
+      });
+    });
+  }
+
+  /* ---------- 7. STORAGE & HELPERS ---------- */
+  function saveState() {
+    try {
+      localStorage.setItem('yj-study-planner', JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem('yj-study-planner');
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (Array.isArray(s.topics)) state.topics = s.topics;
+      if (Array.isArray(s.plan)) state.plan = s.plan;
+    } catch (e) {}
+  }
+
+  function unlockStep(n) {
+    const el = $('step-' + n);
+    if (el) el.classList.remove('disabled');
+  }
+
+  function setStatus(el, msg, type) {
+    el.textContent = msg || '';
+    el.className = 'status' + (type ? ' ' + type : '');
+  }
+
+  /* ---------- 8. OPTIONAL PDF.JS DYNAMIC LOADER ---------- */
+  let pdfLoading = null;
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfLoading) return pdfLoading;
+    pdfLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      s.onload = () => {
+        if (window.pdfjsLib) {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve(pdfjsLib);
+        } else reject(new Error('PDF.js unavailable'));
+      };
+      s.onerror = () => reject(new Error('Offline — paste syllabus text instead'));
+      document.head.appendChild(s);
+    });
+    return pdfLoading;
+  }
+
+  async function handlePdfFile(file) {
+    setStatus(extractStatus, 'Reading PDF…');
+    try {
+      const lib = await loadPdfJs();
+      const buf = await file.arrayBuffer();
+      const pdf = await lib.getDocument({ data: buf }).promise;
+      let text = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        text += content.items.map(it => it.str).join(' ') + '\n';
+      }
+      if (!text.trim()) {
+        setStatus(extractStatus, 'Scanned PDF detected. Paste syllabus text below instead.', 'error');
+        return;
+      }
+      const topics = parseTopics(text);
+      if (!topics.length) {
+        setStatus(extractStatus, 'No topics detected — paste text below.', 'error');
+        return;
+      }
+      state.topics = topics;
+      saveState();
+      renderTopics();
+      unlockStep(2);
+      setStatus(extractStatus, '✓ Extracted ' + topics.length + ' topics from ' + file.name, 'success');
+    } catch (err) {
+      setStatus(extractStatus, 'PDF read failed (' + err.message + '). Paste text below.', 'error');
+    }
+  }
+
+  /* ---------- 9. EVENT LISTENERS ---------- */
+  dropzone.addEventListener('click', () => pdfInput.click());
+  $('browse-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    pdfInput.click();
   });
 
-  planView.scrollTop = scroll;
-}
+  ['dragenter', 'dragover'].forEach(ev =>
+    dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
+  );
+  ['dragleave', 'drop'].forEach(ev =>
+    dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+  );
+  dropzone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files[0];
+    if (file && file.type === 'application/pdf') handlePdfFile(file);
+    else setStatus(extractStatus, 'Please drop a PDF file or paste text.', 'error');
+  });
+  pdfInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) handlePdfFile(file);
+  });
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-  ));
-}
-
-/* ============================================================
-   Persistence
-   ============================================================ */
-function saveState() {
-  try {
-    localStorage.setItem('study-plan-state-v2', JSON.stringify({
-      topics: state.topics,
-      plan: state.plan
-    }));
-  } catch (e) {}
-}
-function loadState() {
-  try {
-    const raw = localStorage.getItem('study-plan-state-v2');
-    if (!raw) return;
-    const s = JSON.parse(raw);
-    if (Array.isArray(s.topics)) state.topics = s.topics;
-    if (Array.isArray(s.plan)) state.plan = s.plan;
-  } catch (e) {}
-}
-
-/* ============================================================
-   Helpers
-   ============================================================ */
-function unlockStep(n) {
-  const el = $('step-' + n);
-  if (el) el.classList.remove('disabled');
-}
-function setStatus(el, msg, type) {
-  el.textContent = msg || '';
-  el.className = 'status' + (type ? ' ' + type : '');
-}
-
-/* ============================================================
-   File handling
-   ============================================================ */
-dropzone.addEventListener('click', () => pdfInput.click());
-$('choose-btn').addEventListener('click', e => { e.stopPropagation(); pdfInput.click(); });
-
-['dragenter', 'dragover'].forEach(ev =>
-  dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
-);
-['dragleave', 'drop'].forEach(ev =>
-  dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
-);
-dropzone.addEventListener('drop', e => {
-  const file = e.dataTransfer.files[0];
-  if (file && file.type === 'application/pdf') handlePdfFile(file);
-  else setStatus(extractStatus, 'Please drop a PDF file.', 'error');
-});
-pdfInput.addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (file) handlePdfFile(file);
-});
-
-async function handlePdfFile(file) {
-  setStatus(extractStatus, 'Reading PDF…');
-  try {
-    const text = await extractPdfText(file);
-    if (!text.trim()) {
-      setStatus(extractStatus, 'No text found — this PDF may be scanned. Try pasting text instead.', 'error');
+  extractBtn.addEventListener('click', () => {
+    const text = pasteInput.value.trim();
+    if (!text) {
+      setStatus(extractStatus, 'Paste syllabus text first or click Try sample.', 'error');
       return;
     }
     const topics = parseTopics(text);
     if (!topics.length) {
-      setStatus(extractStatus, 'Could not detect topics. Try pasting the text manually.', 'error');
+      setStatus(extractStatus, 'Could not find topics in that text.', 'error');
       return;
     }
     state.topics = topics;
     saveState();
     renderTopics();
-    unlockSte
+    unlockStep(2);
+    setStatus(extractStatus, '✓ Extracted ' + topics.length + ' topics', 'success');
+    step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  sampleBtn.addEventListener('click', () => {
+    pasteInput.value = SAMPLE;
+    const topics = parseTopics(SAMPLE);
+    state.topics = topics;
+    saveState();
+    renderTopics();
+    unlockStep(2);
+    setStatus(extractStatus, '✓ Sample loaded — ' + topics.length + ' topics extracted', 'success');
+    step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  addBtn.addEventListener('click', () => {
+    state.topics.push({ text: 'New topic' });
+    renderTopics();
+    saveState();
+    const inputs = topicsList.querySelectorAll('input[type="text"]');
+    if (inputs.length) {
+      const last = inputs[inputs.length - 1];
+      last.focus();
+      last.select();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    unlockStep(3);
+    if (!startDate.value) startDate.value = new Date().toISOString().slice(0, 10);
+    if (!endDate.value) {
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      endDate.value = d.toISOString().slice(0, 10);
+    }
+    step3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  generateBtn.addEventListener('click', () => {
+    const res = generatePlan(
+      state.topics,
+      startDate.value,
+      endDate.value,
+      parseFloat(hoursDay.value) || 2,
+      { revision: includeRevision.checked, buffer: includeBuffer.checked }
+    );
+    if (res.error) {
+      setStatus(planStatus, res.error, 'error');
+      return;
+    }
+    state.plan = res.plan;
+    saveState();
+    renderPlan();
+    unlockStep(4);
+    setStatus(planStatus, '✓ Generated a ' + res.plan.length + '-day plan', 'success');
+    step4.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  resetBtn.addEventListener('click', () => {
+    if (!confirm('Reset everything?')) return;
+    state.topics = [];
+    state.plan = [];
+    try { localStorage.removeItem('yj-study-planner'); } catch (e) {}
+    renderTopics();
+    [step2, step3, step4].forEach(el => el.classList.add('disabled'));
+    pasteInput.value = '';
+    planView.innerHTML = '';
+    planSummary.innerHTML = '';
+    setStatus(extractStatus, '');
+    setStatus(planStatus, '');
+    step1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ---------- 10. INIT ---------- */
+  loadState();
+  renderTopics();
+  if (state.topics.length) {
+    unlockStep(2);
+    if (state.plan.length) {
+      unlockStep(3);
+      unlockStep(4);
+      renderPlan();
+    }
+  }
+})();
+</script>
+</body>
+</html>
