@@ -4,11 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Study Planner — Yusuf Jamshed</title>
-<meta name="description" content="Yusuf Jamshed's Study Planner: syllabus PDF or text to day-by-day study schedule with 3D liquid glass effect." />
+<meta name="description" content="Yusuf Jamshed's 3D Liquid Glass Study Planner. Upload syllabus PDF or paste text to generate a day-by-day schedule." />
 <meta name="author" content="Yusuf Jamshed" />
 <meta name="theme-color" content="#050507" />
 
-<!-- SEO JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,30 +27,32 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #050507;
-  --glass: rgba(18, 18, 28, 0.62);
+  --bg: #050508;
+  --glass: rgba(14, 15, 24, 0.68);
   --glass-2: rgba(255, 255, 255, 0.045);
-  --border: rgba(255, 255, 255, 0.12);
-  --border-hi: rgba(255, 255, 255, 0.28);
-  --text: #f6f6fa;
-  --dim: #9a9ab0;
-  --faint: #5d5d75;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-hi: rgba(255, 255, 255, 0.34);
+  --text: #f7f7fb;
+  --dim: #9d9eb5;
+  --faint: #62637c;
   --accent: #a855f7;
   --accent-2: #06b6d4;
   --amber: #f59e0b;
+  --lime: #84cc16;
   --success: #4ade80;
   --warn: #ffb347;
   --danger: #ff5c7c;
   --grad: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
-  --grad-amber: linear-gradient(135deg, #f59e0b 0%, #a855f7 100%);
-  --radius: 20px;
+  --grad-pill: linear-gradient(90deg, #9f6b4b 0%, #b84d8a 48%, #6d5efc 100%);
+  --grad-amber: linear-gradient(135deg, #f59e0b 0%, #a855f7 52%, #06b6d4 100%);
+  --radius: 26px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: #050507;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 15px;
@@ -62,9 +63,9 @@ body {
 }
 
 /* ============================================================
-   3D LIQUID GLASS + RIPPLE CANVAS (fixed background)
+   FULLSCREEN LIQUID / KOI / RIPPLE CANVAS
    ============================================================ */
-#fx-canvas {
+#liquid-bg {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -73,93 +74,96 @@ body {
   pointer-events: none;
 }
 
-/* Brightside-style top liquid meniscus wave */
-.liquid-wave {
+/* Top Brightside Liquid Meniscus Wave */
+.liquid-crest {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 150px;
+  height: 170px;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.85;
   overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
-.liquid-wave svg {
+.liquid-crest svg {
   width: 200%;
   height: 100%;
-  animation: waveSlide 9s linear infinite;
+  animation: waveSlide 8s linear infinite;
 }
 @keyframes waveSlide {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-/* Floating 3D glass shapes (CSS 3D preserve-3d) */
+/* ============================================================
+   3D FLOATING GLASS OBJECTS (HALDOREN / KAITO INSPIRED)
+   ============================================================ */
 .scene-3d {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  perspective: 1000px;
+  perspective: 1100px;
 }
-.glass-object {
+.glass-3d {
   position: absolute;
   border-radius: 28px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.22);
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.25);
   box-shadow:
-    0 24px 60px rgba(0,0,0,0.55),
-    inset 0 1px 0 rgba(255,255,255,0.45),
-    inset 0 -12px 24px rgba(168,85,247,0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+    0 28px 70px rgba(0,0,0,0.65),
+    inset 0 2px 0 rgba(255,255,255,0.45),
+    inset 0 -14px 28px rgba(168,85,247,0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   transform-style: preserve-3d;
 }
-.glass-orb-1 {
-  width: 110px; height: 110px;
-  top: 14%; right: 6%;
+.g3d-1 {
+  width: 120px; height: 120px;
+  top: 11%; right: 5%;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(168,85,247,0.22) 45%, rgba(6,182,212,0.08) 80%);
-  animation: float3d 9s ease-in-out infinite;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.55), rgba(168,85,247,0.25) 48%, rgba(6,182,212,0.06) 82%);
+  animation: float3d 8s ease-in-out infinite;
 }
-.glass-orb-2 {
-  width: 76px; height: 76px;
-  top: 58%; left: 4%;
+.g3d-2 {
+  width: 86px; height: 86px;
+  top: 55%; left: 3%;
   border-radius: 24px;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(245,158,11,0.28) 55%, rgba(168,85,247,0.1) 90%);
-  transform: rotate(28deg);
-  animation: float3d 11s ease-in-out infinite -3s;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(245,158,11,0.3) 55%, rgba(168,85,247,0.08) 90%);
+  animation: float3d 10s ease-in-out infinite -3s;
 }
-.glass-orb-3 {
-  width: 130px; height: 90px;
-  bottom: 8%; right: 9%;
-  border-radius: 40px;
-  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.32), rgba(6,182,212,0.22) 60%, rgba(0,0,0,0.1) 95%);
-  transform: rotate(-18deg);
-  animation: float3d 13s ease-in-out infinite -6s;
+.g3d-3 {
+  width: 140px; height: 96px;
+  bottom: 7%; right: 7%;
+  border-radius: 42px;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.35), rgba(6,182,212,0.24) 58%, rgba(0,0,0,0.12) 95%);
+  animation: float3d 12s ease-in-out infinite -6s;
 }
 @keyframes float3d {
-  0%, 100% { transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg); }
-  50% { transform: translate3d(0, -26px, 30px) rotateY(18deg) rotateX(12deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg); }
+  33% { transform: translate3d(12px, -24px, 35px) rotateY(18deg) rotateX(12deg) rotateZ(4deg); }
+  66% { transform: translate3d(-10px, -14px, 20px) rotateY(-14deg) rotateX(-10deg) rotateZ(-3deg); }
 }
 
 /* ============================================================
-   LAYOUT & GLASSMORPHIC HUD
+   MAIN SHELL
    ============================================================ */
-.wrap {
+.shell {
   position: relative;
   z-index: 5;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 20px 16px 60px;
+  padding: 22px 16px 64px;
 }
 
-header {
+/* Header */
+.top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .brand {
   display: flex;
@@ -167,21 +171,21 @@ header {
   gap: 12px;
 }
 .avatar {
-  width: 44px; height: 44px;
+  width: 46px; height: 46px;
   border-radius: 50%;
   background: var(--grad);
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 900;
   font-size: 15px;
   color: #fff;
-  box-shadow: 0 8px 24px rgba(168,85,247,0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+  box-shadow: 0 8px 24px rgba(168,85,247,0.5), inset 0 1px 0 rgba(255,255,255,0.55);
 }
 .brand-name {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.02em;
-  background: var(--grad);
+  background: var(--grad-amber);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -189,7 +193,9 @@ header {
 .brand-sub {
   font-size: 11px;
   color: var(--dim);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .social-row {
   display: flex;
@@ -204,36 +210,51 @@ header {
   background: rgba(255,255,255,0.06);
   border: 1px solid var(--border);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--dim);
   text-decoration: none;
   backdrop-filter: blur(12px);
-  transition: 0.2s;
+  transition: 0.22s cubic-bezier(.22,1,.36,1);
 }
 .social-btn:hover {
   color: #fff;
   border-color: var(--border-hi);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.03);
 }
 .social-btn svg { width: 15px; height: 15px; }
-.social-btn.yt:hover { color: #ff3b30; border-color: rgba(255,59,48,0.5); }
-.social-btn.mail:hover { color: #06b6d4; border-color: rgba(6,182,212,0.5); }
+.social-btn.yt:hover { color: #ff3b30; border-color: rgba(255,59,48,0.55); box-shadow: 0 8px 20px rgba(255,59,48,0.25); }
+.social-btn.mail:hover { color: #06b6d4; border-color: rgba(6,182,212,0.55); box-shadow: 0 8px 20px rgba(6,182,212,0.25); }
 
+/* Hero Headline */
 .hero-head {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 10px;
 }
 .hero-title {
-  font-size: clamp(26px, 5vw, 38px);
+  font-size: clamp(30px, 6vw, 48px);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
   margin-bottom: 8px;
+  text-shadow: 0 12px 40px rgba(0,0,0,0.6);
 }
 .hero-title em {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
   font-style: italic;
-  background: linear-gradient(135deg, #f59e0b, #a855f7 50%, #06b6d4);
+  background: var(--grad-amber);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -241,31 +262,177 @@ header {
 .hero-sub {
   color: var(--dim);
   font-size: 14px;
-  max-width: 580px;
+  max-width: 600px;
 }
 
-/* Steps — Liquid Glass Cards */
+/* ============================================================
+   3D TILT STAGE + GLASS SLAB (HALDOREN CARD STYLE)
+   ============================================================ */
+.stage-3d {
+  perspective: 1400px;
+  margin-bottom: 24px;
+}
+.slab-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 30%;
+  position: relative;
+  border-radius: var(--radius);
+  padding: 14px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 40%, rgba(0,0,0,0.55)),
+    #0b0c14;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  box-shadow:
+    0 35px 90px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(0,0,0,0.8),
+    inset 0 2px 1px rgba(255,255,255,0.42),
+    inset 0 -18px 40px rgba(168,85,247,0.12);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s;
+  overflow: hidden;
+}
+/* Prism / Specular Sheen */
+.slab-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    rgba(255,255,255,0.16),
+    rgba(168,85,247,0.08) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+/* Chromatic Edge line */
+.slab-3d::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.09);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Inner Liquid Banner inside Slab (Brightside + HALDOREN mix) */
+.slab-banner {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 26px 22px 22px;
+  margin-bottom: 14px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(245,158,11,0.36), transparent 60%),
+    radial-gradient(ellipse at 85% 100%, rgba(6,182,212,0.34), transparent 60%),
+    linear-gradient(120deg, #1b1029 0%, #0c1c26 52%, #160d1d 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.slab-banner-wave {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 42px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.slab-banner-wave svg {
+  width: 200%; height: 100%;
+  animation: waveSlide 6s linear infinite;
+}
+.banner-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tag-pill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.tag-pill.lime {
+  background: var(--lime);
+  color: #071004;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(132,204,22,0.45);
+}
+.slab-banner h2 {
+  font-size: clamp(26px, 5.5vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 20%, rgba(255,255,255,0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.slab-banner p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.82);
+  max-width: 520px;
+}
+
+/* ============================================================
+   4 STEPS — LIQUID GLASS CARDS
+   ============================================================ */
+.steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+}
+
 .step {
   background: var(--glass);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 16px;
+  border-radius: 18px;
   overflow: hidden;
   box-shadow:
-    0 18px 50px rgba(0,0,0,0.45),
-    inset 0 1px 0 rgba(255,255,255,0.18),
-    inset 0 -1px 0 rgba(255,255,255,0.04);
-  transition: opacity 0.3s, transform 0.3s, border-color 0.3s;
+    0 16px 40px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transition:
+    opacity 0.4s ease,
+    transform 0.55s cubic-bezier(.16,1,.3,1),
+    filter 0.55s cubic-bezier(.16,1,.3,1),
+    border-color 0.25s;
 }
 .step:hover {
   border-color: var(--border-hi);
 }
+/* Disabled state with motion blur feel */
 .step.disabled {
-  opacity: 0.42;
+  opacity: 0.35;
   pointer-events: none;
-  transform: scale(0.992);
+  transform: scale(0.975) translateY(6px);
+  filter: blur(3px) saturate(60%);
+}
+/* Just-unlocked burst */
+.step.just-unlocked {
+  animation: stepUnlock 0.65s cubic-bezier(.16,1,.3,1);
+}
+@keyframes stepUnlock {
+  0% { filter: blur(10px); transform: scale(0.94) translateY(14px); opacity: 0.2; }
+  60% { filter: blur(0px); transform: scale(1.015) translateY(-2px); opacity: 1; }
+  100% { filter: blur(0px); transform: scale(1) translateY(0); opacity: 1; }
 }
 
 .step-head {
@@ -273,42 +440,42 @@ header {
   align-items: center;
   gap: 12px;
   padding: 15px 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  background: linear-gradient(90deg, rgba(255,255,255,0.03), transparent);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), transparent);
 }
 .step-num {
-  width: 28px; height: 28px;
+  width: 30px; height: 30px;
   border-radius: 50%;
   background: var(--grad);
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 12px;
+  font-weight: 900;
+  font-size: 13px;
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(168,85,247,0.45);
+  box-shadow: 0 4px 14px rgba(168,85,247,0.5), inset 0 1px 0 rgba(255,255,255,0.5);
 }
 .step.disabled .step-num {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
   color: var(--dim);
   box-shadow: none;
 }
-.step-head h2 {
+.step-head h3 {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   gap: 8px;
+  letter-spacing: -0.01em;
 }
 .badge {
-  background: rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.1);
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 11px;
-  color: var(--dim);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 700;
 }
-
 .step-body {
   padding: 18px;
   display: flex;
@@ -318,26 +485,27 @@ header {
 
 /* Dropzone */
 .dropzone {
-  border: 1.5px dashed rgba(255,255,255,0.22);
+  border: 1.5px dashed rgba(255,255,255,0.26);
   border-radius: 14px;
-  padding: 24px 16px;
+  padding: 22px 16px;
   text-align: center;
   cursor: pointer;
   background: rgba(255,255,255,0.02);
-  transition: 0.25s;
+  transition: 0.25s cubic-bezier(.16,1,.3,1);
 }
 .dropzone:hover, .dropzone.dragover {
   border-color: var(--accent-2);
-  background: rgba(6,182,212,0.08);
-  transform: translateY(-2px);
+  background: rgba(6,182,212,0.09);
+  transform: translateY(-2px) scale(1.005);
+  box-shadow: 0 12px 30px rgba(6,182,212,0.18);
 }
 .dz-icon { font-size: 32px; margin-bottom: 6px; }
-.dz-text { font-size: 14px; font-weight: 600; }
+.dz-text { font-size: 14px; font-weight: 700; }
 .dz-hint { font-size: 12px; color: var(--faint); margin-top: 4px; }
 .link-btn {
   color: var(--accent-2);
   text-decoration: underline;
-  font-weight: 700;
+  font-weight: 800;
   background: none;
   border: none;
   cursor: pointer;
@@ -346,7 +514,7 @@ header {
 
 textarea, input[type="date"], input[type="number"], input[type="text"] {
   width: 100%;
-  background: rgba(0,0,0,0.42);
+  background: rgba(0,0,0,0.45);
   border: 1px solid var(--border);
   border-radius: 11px;
   padding: 11px 13px;
@@ -358,9 +526,9 @@ textarea, input[type="date"], input[type="number"], input[type="text"] {
 }
 textarea:focus, input:focus {
   border-color: var(--accent-2);
-  box-shadow: 0 0 0 3px rgba(6,182,212,0.2);
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.22);
 }
-textarea { min-height: 105px; resize: vertical; }
+textarea { min-height: 100px; resize: vertical; }
 
 .row {
   display: flex;
@@ -373,31 +541,33 @@ textarea { min-height: 105px; resize: vertical; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
-  border-radius: 11px;
+  padding: 12px 20px;
+  border-radius: 999px;
   font-family: inherit;
-  font-weight: 700;
-  font-size: 13px;
+  font-weight: 800;
+  font-size: 13.5px;
   color: #fff;
-  background: var(--grad);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--grad-pill);
+  border: 1px solid rgba(255,255,255,0.25);
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(168,85,247,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
-  transition: 0.2s;
+  box-shadow: 0 10px 26px rgba(109,94,252,0.4), inset 0 1px 0 rgba(255,255,255,0.45);
+  transition: 0.22s cubic-bezier(.16,1,.3,1);
+  position: relative;
+  overflow: hidden;
 }
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(168,85,247,0.55);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(109,94,252,0.6);
 }
-.btn:active { transform: translateY(0); }
+.btn:active { transform: translateY(0) scale(0.99); }
 .btn.ghost {
-  background: rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.06);
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: none;
 }
 .btn.ghost:hover {
-  background: rgba(255,255,255,0.11);
+  background: rgba(255,255,255,0.12);
   border-color: var(--border-hi);
 }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -407,15 +577,15 @@ textarea { min-height: 105px; resize: vertical; }
   min-height: 17px;
   color: var(--dim);
 }
-.status.success { color: var(--success); font-weight: 600; }
-.status.error { color: var(--danger); font-weight: 600; }
+.status.success { color: var(--success); font-weight: 700; }
+.status.error { color: var(--danger); font-weight: 700; }
 
-/* Topics list */
+/* Topics */
 .topics {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 340px;
+  max-height: 320px;
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -425,7 +595,7 @@ textarea { min-height: 105px; resize: vertical; }
   gap: 8px;
   padding: 7px 10px;
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: 9px;
 }
 .topic input {
@@ -446,7 +616,7 @@ textarea { min-height: 105px; resize: vertical; }
   background: none;
   border: none;
   color: var(--dim);
-  font-size: 17px;
+  font-size: 18px;
   padding: 2px 7px;
   border-radius: 5px;
   cursor: pointer;
@@ -459,7 +629,7 @@ textarea { min-height: 105px; resize: vertical; }
 /* Form grid */
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
   gap: 12px;
 }
 .form-grid label {
@@ -467,7 +637,7 @@ textarea { min-height: 105px; resize: vertical; }
   flex-direction: column;
   gap: 5px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--dim);
@@ -479,31 +649,30 @@ textarea { min-height: 105px; resize: vertical; }
   text-transform: none;
   letter-spacing: 0;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   padding-top: 8px;
   cursor: pointer;
 }
 .form-grid label.check input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--accent);
+  width: 17px; height: 17px;
+  accent-color: var(--lime);
 }
 
-/* Plan stats & days */
+/* Plan summary & cards */
 .plan-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: 8px;
 }
 .stat {
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
   padding: 12px 8px;
   text-align: center;
 }
 .stat-value {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 900;
   background: var(--grad-amber);
   -webkit-background-clip: text;
@@ -516,7 +685,7 @@ textarea { min-height: 105px; resize: vertical; }
   letter-spacing: 0.07em;
   color: var(--dim);
   margin-top: 2px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .plan {
@@ -529,13 +698,16 @@ textarea { min-height: 105px; resize: vertical; }
 }
 .day {
   background: rgba(255,255,255,0.035);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
   border-left: 3px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 12px 14px;
-  transition: 0.2s;
+  animation: dayPop 0.45s cubic-bezier(.16,1,.3,1) both;
 }
-.day:hover { background: rgba(255,255,255,0.06); }
+@keyframes dayPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
 .day.revision { border-left-color: var(--warn); }
 .day.buffer { border-left-color: var(--success); }
 .day.today { box-shadow: 0 0 0 2px var(--accent-2); }
@@ -546,19 +718,19 @@ textarea { min-height: 105px; resize: vertical; }
   align-items: center;
   margin-bottom: 6px;
 }
-.day-date { font-weight: 700; font-size: 13px; }
+.day-date { font-weight: 800; font-size: 13px; }
 .day-tag {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(168,85,247,0.22);
-  color: #d8b4fe;
+  background: rgba(168,85,247,0.24);
+  color: #e9d5ff;
   font-weight: 800;
 }
-.day.revision .day-tag { background: rgba(255,179,71,0.22); color: var(--warn); }
-.day.buffer .day-tag { background: rgba(74,222,128,0.22); color: var(--success); }
+.day.revision .day-tag { background: rgba(255,179,71,0.24); color: var(--warn); }
+.day.buffer .day-tag { background: rgba(74,222,128,0.24); color: var(--success); }
 .day-topics { display: flex; flex-direction: column; gap: 4px; }
 .day-topic {
   display: flex;
@@ -580,13 +752,10 @@ textarea { min-height: 105px; resize: vertical; }
   font-size: 11px;
   color: var(--faint);
   margin-top: 6px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Footer */
-footer {
-  margin-top: 24px;
-}
 .footer-card {
   background: var(--glass);
   backdrop-filter: blur(20px);
@@ -597,7 +766,7 @@ footer {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.14);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
 }
 .footer-avatar {
   width: 56px; height: 56px;
@@ -605,17 +774,17 @@ footer {
   background: var(--grad);
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 900;
   font-size: 20px;
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 8px 24px rgba(168,85,247,0.4);
+  box-shadow: 0 8px 24px rgba(168,85,247,0.45);
 }
 .footer-info { flex: 1; min-width: 220px; }
-.footer-info h3 {
+.footer-info h4 {
   font-size: 17px;
-  font-weight: 800;
-  background: var(--grad);
+  font-weight: 900;
+  background: var(--grad-amber);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -635,20 +804,21 @@ footer {
 @media (max-width: 600px) {
   .social-btn span { display: none; }
   .social-btn { padding: 8px; }
-  .glass-orb-1 { width: 72px; height: 72px; }
-  .glass-orb-2 { width: 54px; height: 54px; }
-  .glass-orb-3 { width: 84px; height: 60px; }
+  .slab-3d { padding: 10px; border-radius: 20px; }
+  .g3d-1 { width: 76px; height: 76px; }
+  .g3d-2 { width: 56px; height: 56px; }
+  .g3d-3 { width: 88px; height: 62px; }
 }
 
 @media print {
-  #fx-canvas, .liquid-wave, .scene-3d, header, footer,
-  .step:not(#step-4), .row { display: none !important; }
+  #liquid-bg, .liquid-crest, .scene-3d, .top-bar, .hero-head,
+  .slab-banner, footer, .step:not(#step-4), .row { display: none !important; }
   body { background: #fff; color: #000; }
-  .wrap { max-width: 100%; padding: 0; }
-  .step, .step.disabled {
+  .slab-3d, .step, .step.disabled {
     opacity: 1 !important; pointer-events: auto !important;
-    background: #fff; border: 1px solid #ccc; box-shadow: none;
-    backdrop-filter: none;
+    background: #fff !important; border: 1px solid #ccc !important;
+    box-shadow: none !important; backdrop-filter: none !important;
+    transform: none !important; filter: none !important;
   }
   .plan { max-height: none; overflow: visible; }
   .day { background: #f6f6f6; color: #000; page-break-inside: avoid; }
@@ -658,35 +828,35 @@ footer {
 </head>
 <body>
 
-<!-- 1. REAL-TIME WEBGL / 2D LIQUID GLASS + TOUCH RIPPLE CANVAS -->
-<canvas id="fx-canvas"></canvas>
+<!-- FULLSCREEN LIQUID / KOI / RIPPLE CANVAS -->
+<canvas id="liquid-bg"></canvas>
 
-<!-- 2. BRIGHTSIDE-STYLE TOP LIQUID WAVE -->
-<div class="liquid-wave" aria-hidden="true">
+<!-- TOP LIQUID WAVE -->
+<div class="liquid-crest" aria-hidden="true">
   <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
     <defs>
       <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
-        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.45"/>
+        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.5"/>
+        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.5"/>
       </linearGradient>
     </defs>
     <path d="M0,40 C150,95 300,5 450,55 C600,105 750,15 900,60 C1050,105 1150,25 1200,45 L1200,0 L0,0 Z" fill="url(#lg1)"/>
-    <path d="M0,65 C180,20 360,105 540,55 C720,5 900,90 1080,45 C1140,30 1180,50 1200,60 L1200,0 L0,0 Z" fill="rgba(255,255,255,0.08)"/>
+    <path d="M0,65 C180,20 360,105 540,55 C720,5 900,90 1080,45 C1140,30 1180,50 1200,60 L1200,0 L0,0 Z" fill="rgba(255,255,255,0.09)"/>
   </svg>
 </div>
 
-<!-- 3. FLOATING 3D GLASS OBJECTS -->
+<!-- FLOATING 3D GLASS OBJECTS -->
 <div class="scene-3d" aria-hidden="true">
-  <div class="glass-object glass-orb-1"></div>
-  <div class="glass-object glass-orb-2"></div>
-  <div class="glass-object glass-orb-3"></div>
+  <div class="glass-3d g3d-1"></div>
+  <div class="glass-3d g3d-2"></div>
+  <div class="glass-3d g3d-3"></div>
 </div>
 
-<div class="wrap">
+<div class="shell">
 
   <!-- HEADER -->
-  <header>
+  <header class="top-bar">
     <div class="brand">
       <div class="avatar">YJ</div>
       <div>
@@ -706,92 +876,120 @@ footer {
     </div>
   </header>
 
-  <!-- HERO HEAD -->
+  <!-- HERO -->
   <div class="hero-head">
+    <div class="hero-eyebrow">⚡ 3D LIQUID GLASS · TOUCH RIPPLE ACTIVE</div>
     <h1 class="hero-title">Study Planner <em>poured slow.</em></h1>
-    <p class="hero-sub">Paste syllabus ya upload PDF — instant day-by-day schedule + progress tracking. Touch anywhere on screen for 3D water ripple.</p>
+    <p class="hero-sub">4-step syllabus engine. Screen pe touch karke water ripple chalao — tool card pointer ke saath 3D tilt hota hai.</p>
   </div>
 
-  <!-- STEP 1 -->
-  <section class="step" id="step-1">
-    <div class="step-head">
-      <span class="step-num">1</span>
-      <h2>Upload syllabus or paste text</h2>
-    </div>
-    <div class="step-body">
-      <div class="dropzone" id="dropzone">
-        <div class="dz-icon">📄</div>
-        <div class="dz-text">Drop syllabus PDF here or <button type="button" class="link-btn" id="browse-btn">browse files</button></div>
-        <div class="dz-hint">PDF parses automatically · or paste text below</div>
-        <input type="file" id="pdf-input" accept="application/pdf" hidden />
-      </div>
-      <textarea id="paste-input" placeholder="Paste syllabus text here... (e.g., Unit 1: Introduction to AI ...)"></textarea>
-      <div class="row">
-        <button type="button" class="btn" id="extract-btn">⚡ Extract Topics</button>
-        <button type="button" class="btn ghost" id="sample-btn">✨ Try sample</button>
-      </div>
-      <div class="status" id="extract-status"></div>
-    </div>
-  </section>
+  <!-- 3D TILT STAGE -->
+  <div class="stage-3d" id="stage-3d">
+    <div class="slab-3d" id="slab-3d">
 
-  <!-- STEP 2 -->
-  <section class="step disabled" id="step-2">
-    <div class="step-head">
-      <span class="step-num">2</span>
-      <h2>Review topics <span class="badge" id="topic-count">0</span></h2>
-    </div>
-    <div class="step-body">
-      <div class="topics" id="topics-list"></div>
-      <div class="row">
-        <button type="button" class="btn ghost" id="add-btn">+ Add topic</button>
-        <button type="button" class="btn" id="next-btn" disabled>Next: Configure →</button>
+      <!-- HALDOREN + BRIGHTSIDE BANNER -->
+      <div class="slab-banner">
+        <div class="slab-banner-wave" aria-hidden="true">
+          <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0,35 C180,75 360,5 540,40 C720,75 900,10 1080,42 C1140,52 1175,40 1200,35 L1200,0 L0,0 Z" fill="rgba(245,158,11,0.45)"/>
+          </svg>
+        </div>
+        <div class="banner-tags">
+          <span class="tag-pill">PLANNER v3.0</span>
+          <span class="tag-pill lime">3D GLASS</span>
+          <span class="tag-pill">4 STEPS</span>
+        </div>
+        <h2>HALDOREN STUDY</h2>
+        <p>Syllabus PDF / text → extracted topics → custom date range → interactive day-by-day study plan.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- STEP 3 -->
-  <section class="step disabled" id="step-3">
-    <div class="step-head">
-      <span class="step-num">3</span>
-      <h2>Configure plan</h2>
-    </div>
-    <div class="step-body">
-      <div class="form-grid">
-        <label>Start date <input type="date" id="start-date" /></label>
-        <label>End date (exam) <input type="date" id="end-date" /></label>
-        <label>Hours per day <input type="number" id="hours-day" value="2" min="0.5" max="12" step="0.5" /></label>
-        <label class="check"><input type="checkbox" id="include-revision" checked /> Include revision days</label>
-        <label class="check"><input type="checkbox" id="include-buffer" checked /> Include buffer days</label>
-      </div>
-      <div class="row">
-        <button type="button" class="btn" id="generate-btn">🚀 Generate Plan</button>
-      </div>
-      <div class="status" id="plan-status"></div>
-    </div>
-  </section>
+      <!-- 4 STEPS STACK -->
+      <div class="steps-stack">
 
-  <!-- STEP 4 -->
-  <section class="step disabled" id="step-4">
-    <div class="step-head">
-      <span class="step-num">4</span>
-      <h2>Your plan</h2>
-    </div>
-    <div class="step-body">
-      <div class="plan-summary" id="plan-summary"></div>
-      <div class="plan" id="plan-view"></div>
-      <div class="row">
-        <button type="button" class="btn ghost" id="print-btn">🖨️ Print / Save as PDF</button>
-        <button type="button" class="btn ghost" id="reset-btn">Start over</button>
-      </div>
-    </div>
-  </section>
+        <!-- STEP 1 -->
+        <section class="step" id="step-1">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h3>Upload syllabus or paste text</h3>
+          </div>
+          <div class="step-body">
+            <div class="dropzone" id="dropzone">
+              <div class="dz-icon">📄</div>
+              <div class="dz-text">Drop PDF here or <button type="button" class="link-btn" id="browse-btn">browse files</button></div>
+              <div class="dz-hint">Auto PDF parse · or paste syllabus below</div>
+              <input type="file" id="pdf-input" accept="application/pdf" hidden />
+            </div>
+            <textarea id="paste-input" placeholder="Paste syllabus text here... e.g. Unit 1: Introduction to AI ..."></textarea>
+            <div class="row">
+              <button type="button" class="btn" id="extract-btn">⚡ Extract Topics</button>
+              <button type="button" class="btn ghost" id="sample-btn">✨ Try sample</button>
+            </div>
+            <div class="status" id="extract-status"></div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step disabled" id="step-2">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h3>Review topics <span class="badge" id="topic-count">0</span></h3>
+          </div>
+          <div class="step-body">
+            <div class="topics" id="topics-list"></div>
+            <div class="row">
+              <button type="button" class="btn ghost" id="add-btn">+ Add topic</button>
+              <button type="button" class="btn" id="next-btn" disabled>Next: Configure →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step disabled" id="step-3">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Configure plan</h3>
+          </div>
+          <div class="step-body">
+            <div class="form-grid">
+              <label>Start date <input type="date" id="start-date" /></label>
+              <label>End date (exam) <input type="date" id="end-date" /></label>
+              <label>Hours per day <input type="number" id="hours-day" value="2" min="0.5" max="12" step="0.5" /></label>
+              <label class="check"><input type="checkbox" id="include-revision" checked /> Include revision days</label>
+              <label class="check"><input type="checkbox" id="include-buffer" checked /> Include buffer days</label>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="generate-btn">🚀 Generate Plan</button>
+            </div>
+            <div class="status" id="plan-status"></div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step disabled" id="step-4">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <h3>Your plan</h3>
+          </div>
+          <div class="step-body">
+            <div class="plan-summary" id="plan-summary"></div>
+            <div class="plan" id="plan-view"></div>
+            <div class="row">
+              <button type="button" class="btn ghost" id="print-btn">🖨️ Print / Save as PDF</button>
+              <button type="button" class="btn ghost" id="reset-btn">Start over</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /steps-stack -->
+    </div><!-- /slab-3d -->
+  </div><!-- /stage-3d -->
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-card">
       <div class="footer-avatar">YJ</div>
       <div class="footer-info">
-        <h3>Yusuf Jamshed</h3>
+        <h4>Yusuf Jamshed</h4>
         <p>Aspiring AI engineer building micro-tools that prove shipping &gt; theory. Follow on YouTube for build logs &amp; AI tutorials.</p>
         <div class="social-row">
           <a class="social-btn yt" href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">
@@ -805,34 +1003,40 @@ footer {
         </div>
       </div>
     </div>
-    <div class="footer-bottom">© 2025 Yusuf Jamshed · Built for students</div>
+    <div class="footer-bottom">© 2025 Yusuf Jamshed · Built with 3D Liquid Glass</div>
   </footer>
 
 </div>
 
-<!-- ============================================================
-     JAVASCRIPT — 100% SELF-CONTAINED (NO CDN CRASH POSSIBLE)
-     ============================================================ -->
 <script>
 (function () {
   'use strict';
 
-  /* ---------- 1. REAL-TIME LIQUID GLASS + TOUCH RIPPLE ENGINE ---------- */
+  /* ============================================================
+     1. STRONG LIQUID + KOI + TOUCH RIPPLE CANVAS
+     ============================================================ */
   function initLiquidFX() {
-    const canvas = document.getElementById('fx-canvas');
+    const canvas = document.getElementById('liquid-bg');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const ripples = [];
+    let mouseX = window.innerWidth * 0.5;
+    let mouseY = window.innerHeight * 0.35;
+
     const orbs = [
-      { x: 0.18, y: 0.22, r: 190, c1: 'rgba(168,85,247,0.28)', c2: 'rgba(6,182,212,0.06)', sx: 0.14, sy: 0.11, ph: 0 },
-      { x: 0.82, y: 0.35, r: 230, c1: 'rgba(245,158,11,0.24)', c2: 'rgba(168,85,247,0.06)', sx: 0.11, sy: 0.16, ph: 2 },
-      { x: 0.50, y: 0.80, r: 210, c1: 'rgba(6,182,212,0.24)', c2: 'rgba(236,72,153,0.06)', sx: 0.16, sy: 0.10, ph: 4 }
+      { x: 0.16, y: 0.20, r: 230, c1: 'rgba(245,158,11,0.28)', c2: 'rgba(168,85,247,0.05)', sx: 0.14, sy: 0.11, ph: 0 },
+      { x: 0.84, y: 0.34, r: 260, c1: 'rgba(168,85,247,0.28)', c2: 'rgba(6,182,212,0.05)', sx: 0.11, sy: 0.16, ph: 2 },
+      { x: 0.48, y: 0.82, r: 240, c1: 'rgba(6,182,212,0.26)', c2: 'rgba(236,72,153,0.05)', sx: 0.16, sy: 0.10, ph: 4 }
     ];
+
+    // Kaito-inspired floating 3D glass koi ribbons
     const kois = [
-      { x: 0.72, y: 0.48, a: 0, sp: 0.0045, rad: 140, col: 'rgba(255,255,255,0.14)' },
-      { x: 0.28, y: 0.62, a: 2.1, sp: 0.0038, rad: 170, col: 'rgba(245,158,11,0.14)' }
+      { x: 0.74, y: 0.46, a: 0.4, sp: 0.0085, ampX: 0.18, ampY: 0.16, col: 'rgba(255,255,255,0.16)', glow: 'rgba(6,182,212,0.22)' },
+      { x: 0.24, y: 0.62, a: 2.3, sp: 0.0072, ampX: 0.19, ampY: 0.15, col: 'rgba(245,158,11,0.18)', glow: 'rgba(168,85,247,0.2)' },
+      { x: 0.52, y: 0.22, a: 4.1, sp: 0.0065, ampX: 0.22, ampY: 0.12, col: 'rgba(255,255,255,0.12)', glow: 'rgba(245,158,11,0.2)' }
     ];
 
     function resize() {
@@ -847,34 +1051,57 @@ footer {
     resize();
     window.addEventListener('resize', resize);
 
-    function addRipple(x, y) {
-      ripples.push({ x, y, r: 4, max: 150 + Math.random() * 60, alpha: 0.55, speed: 2.6 });
-      if (ripples.length > 18) ripples.shift();
+    function addRipple(x, y, strength) {
+      ripples.push({
+        x, y,
+        r: 4,
+        max: 180 + Math.random() * 90,
+        alpha: strength || 0.65,
+        speed: 3.4
+      });
+      if (ripples.length > 24) ripples.shift();
     }
 
-    // Touch / click anywhere creates Kaito-style water ripples
+    window.addEventListener('pointermove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (Math.random() < 0.14) addRipple(e.clientX, e.clientY, 0.22);
+    }, { passive: true });
+
     window.addEventListener('pointerdown', e => {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      addRipple(e.clientX, e.clientY);
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      addRipple(e.clientX, e.clientY, 0.75);
+      addRipple(e.clientX, e.clientY, 0.45);
     }, { passive: true });
 
     let t = 0;
     function draw() {
-      t += 0.014;
+      t += 0.016;
 
-      // Deep base
+      // Deep liquid studio base
       ctx.clearRect(0, 0, W, H);
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#0a0912');
-      bgGrad.addColorStop(0.45, '#070710');
-      bgGrad.addColorStop(1, '#050507');
-      ctx.fillStyle = bgGrad;
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#120c14');
+      bg.addColorStop(0.4, '#07080f');
+      bg.addColorStop(1, '#040407');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Floating 3D-like liquid orbs
+      // Interactive pointer glow lens
+      const pg = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 220);
+      pg.addColorStop(0, 'rgba(6,182,212,0.12)');
+      pg.addColorStop(0.5, 'rgba(168,85,247,0.06)');
+      pg.addColorStop(1, 'transparent');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(mouseX, mouseY, 220, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Floating liquid metaballs
       for (const o of orbs) {
-        const ox = (o.x + Math.sin(t * o.sx + o.ph) * 0.07) * W;
-        const oy = (o.y + Math.cos(t * o.sy + o.ph) * 0.07) * H;
+        const ox = (o.x + Math.sin(t * o.sx + o.ph) * 0.08) * W;
+        const oy = (o.y + Math.cos(t * o.sy + o.ph) * 0.08) * H;
         const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, o.r);
         g.addColorStop(0, o.c1);
         g.addColorStop(1, o.c2);
@@ -884,56 +1111,128 @@ footer {
         ctx.fill();
       }
 
-      // Floating koi-like 3D glass ribbons
+      // Floating 3D koi / glass ribbons
       for (const k of kois) {
         k.a += k.sp;
-        const cx = (k.x + Math.cos(k.a) * 0.16) * W;
-        const cy = (k.y + Math.sin(k.a * 1.3) * 0.14) * H;
+        const cx = (k.x + Math.cos(k.a) * k.ampX) * W;
+        const cy = (k.y + Math.sin(k.a * 1.35) * k.ampY) * H;
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(k.a * 2.2);
+        ctx.rotate(k.a * 2.4);
+
+        // Soft glow behind koi
+        const gg = ctx.createRadialGradient(0, 0, 4, 0, 0, 110);
+        gg.addColorStop(0, k.glow);
+        gg.addColorStop(1, 'transparent');
+        ctx.fillStyle = gg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 110, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Body
         ctx.fillStyle = k.col;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 52, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 56, 17, 0, 0, Math.PI * 2);
         ctx.fill();
+
+        // Tail fin
         ctx.beginPath();
-        ctx.moveTo(-48, 0);
-        ctx.lineTo(-76, -18);
-        ctx.lineTo(-76, 18);
-        ctx.closePath();
+        ctx.moveTo(-52, 0);
+        ctx.quadraticCurveTo(-78, -22, -92, -10);
+        ctx.quadraticCurveTo(-80, 0, -92, 14);
+        ctx.quadraticCurveTo(-74, 22, -52, 0);
+        ctx.fill();
+
+        // Pectoral glass fin
+        ctx.beginPath();
+        ctx.ellipse(12, -14, 18, 6, 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
         ctx.fill();
         ctx.restore();
       }
 
-      // Water ripples
+      // Touch / click water ripples (Kaito style)
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.r += rp.speed;
-        rp.alpha *= 0.965;
+        rp.alpha *= 0.96;
         if (rp.r > rp.max || rp.alpha < 0.015) {
           ripples.splice(i, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(165, 243, 252, ${rp.alpha})`;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(165, 243, 252, ' + rp.alpha + ')';
+        ctx.lineWidth = 2.2;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(rp.x, rp.y, Math.max(0, rp.r - 14), 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha * 0.45})`;
-        ctx.lineWidth = 1;
+        ctx.arc(rp.x, rp.y, Math.max(0, rp.r - 16), 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, ' + (rp.alpha * 0.45) + ')';
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
 
       requestAnimationFrame(draw);
     }
     draw();
+
+    // Expose ripple trigger for step unlocks
+    window.__triggerRipple = (x, y) => addRipple(x, y, 0.85);
   }
   initLiquidFX();
 
-  /* ---------- 2. STATE & DOM ---------- */
+  /* ============================================================
+     2. 3D TILT + PRISM SHEEN ENGINE ON MAIN SLAB
+     ============================================================ */
+  function initTilt3D() {
+    const stage = document.getElementById('stage-3d');
+    const slab = document.getElementById('slab-3d');
+    if (!stage || !slab) return;
+
+    let raf = null;
+    function applyTilt(rx, ry, mx, my) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        slab.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        slab.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        slab.style.setProperty('--mx', mx + '%');
+        slab.style.setProperty('--my', my + '%');
+      });
+    }
+
+    function handleMove(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (clientX - cx) / (rect.width / 2);
+      const dy = (clientY - cy) / (rect.height / 2);
+      const clamp = v => Math.max(-1, Math.min(1, v));
+      const rx = clamp(-dy) * 5.5;
+      const ry = clamp(dx) * 6.5;
+      const mx = ((clientX - rect.left) / rect.width) * 100;
+      const my = ((clientY - rect.top) / rect.height) * 100;
+      applyTilt(rx, ry, mx, my);
+    }
+
+    window.addEventListener('pointermove', e => handleMove(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('pointerleave', () => applyTilt(0, 0, 50, 30));
+
+    // Subtle idle float if no pointer
+    let idleT = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      idleT += 0.35;
+      const rx = Math.sin(idleT * 0.4) * 1.2;
+      const ry = Math.cos(idleT * 0.3) * 1.6;
+      applyTilt(rx, ry, 50 + Math.sin(idleT * 0.5) * 14, 35 + Math.cos(idleT * 0.4) * 10);
+    }, 900);
+  }
+  initTilt3D();
+
+  /* ============================================================
+     3. STUDY PLANNER STATE & 4 STEPS
+     ============================================================ */
   const $ = id => document.getElementById(id);
   const state = { topics: [], plan: [] };
 
@@ -986,7 +1285,6 @@ Unit 6: AI Ethics and Safety
 6.2 Privacy considerations
 6.3 Responsible AI principles`;
 
-  /* ---------- 3. TOPIC PARSER ---------- */
   function parseTopics(text) {
     if (!text) return [];
     let t = text.replace(/\r\n?/g, '\n');
@@ -1017,7 +1315,6 @@ Unit 6: AI Ethics and Safety
     return topics;
   }
 
-  /* ---------- 4. RENDER TOPICS ---------- */
   function renderTopics() {
     topicsList.innerHTML = '';
     if (!state.topics.length) {
@@ -1053,7 +1350,6 @@ Unit 6: AI Ethics and Safety
     nextBtn.disabled = state.topics.length === 0;
   }
 
-  /* ---------- 5. PLAN GENERATOR ---------- */
   function generatePlan(topics, startStr, endStr, hours, opts) {
     if (!topics.length) return { error: 'No topics to plan.' };
     const start = new Date(startStr + 'T00:00:00');
@@ -1104,7 +1400,6 @@ Unit 6: AI Ethics and Safety
     return { plan };
   }
 
-  /* ---------- 6. RENDER PLAN ---------- */
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => (
       { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -1131,6 +1426,7 @@ Unit 6: AI Ethics and Safety
       const d = new Date(day.date + 'T00:00:00');
       const dayEl = document.createElement('div');
       dayEl.className = 'day ' + day.type;
+      dayEl.style.animationDelay = Math.min(di * 40, 400) + 'ms';
       if (day.date === today) dayEl.classList.add('today');
       if (day.type === 'study' && day.topics.length && day.topics.every(x => x.done)) dayEl.classList.add('done');
 
@@ -1169,16 +1465,12 @@ Unit 6: AI Ethics and Safety
     });
   }
 
-  /* ---------- 7. STORAGE & HELPERS ---------- */
   function saveState() {
-    try {
-      localStorage.setItem('yj-study-planner', JSON.stringify(state));
-    } catch (e) {}
+    try { localStorage.setItem('yj-study-planner-v3', JSON.stringify(state)); } catch (e) {}
   }
-
   function loadState() {
     try {
-      const raw = localStorage.getItem('yj-study-planner');
+      const raw = localStorage.getItem('yj-study-planner-v3');
       if (!raw) return;
       const s = JSON.parse(raw);
       if (Array.isArray(s.topics)) state.topics = s.topics;
@@ -1186,9 +1478,18 @@ Unit 6: AI Ethics and Safety
     } catch (e) {}
   }
 
-  function unlockStep(n) {
+  function unlockStep(n, burst) {
     const el = $('step-' + n);
-    if (el) el.classList.remove('disabled');
+    if (!el || !el.classList.contains('disabled')) return;
+    el.classList.remove('disabled');
+    if (burst) {
+      el.classList.add('just-unlocked');
+      setTimeout(() => el.classList.remove('just-unlocked'), 700);
+      if (window.__triggerRipple) {
+        const r = el.getBoundingClientRect();
+        window.__triggerRipple(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }
   }
 
   function setStatus(el, msg, type) {
@@ -1196,7 +1497,7 @@ Unit 6: AI Ethics and Safety
     el.className = 'status' + (type ? ' ' + type : '');
   }
 
-  /* ---------- 8. OPTIONAL PDF.JS DYNAMIC LOADER ---------- */
+  /* Optional PDF.js loader */
   let pdfLoading = null;
   function loadPdfJs() {
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -1210,7 +1511,7 @@ Unit 6: AI Ethics and Safety
           resolve(pdfjsLib);
         } else reject(new Error('PDF.js unavailable'));
       };
-      s.onerror = () => reject(new Error('Offline — paste syllabus text instead'));
+      s.onerror = () => reject(new Error('Offline — paste text instead'));
       document.head.appendChild(s);
     });
     return pdfLoading;
@@ -1240,19 +1541,16 @@ Unit 6: AI Ethics and Safety
       state.topics = topics;
       saveState();
       renderTopics();
-      unlockStep(2);
+      unlockStep(2, true);
       setStatus(extractStatus, '✓ Extracted ' + topics.length + ' topics from ' + file.name, 'success');
     } catch (err) {
       setStatus(extractStatus, 'PDF read failed (' + err.message + '). Paste text below.', 'error');
     }
   }
 
-  /* ---------- 9. EVENT LISTENERS ---------- */
+  /* Events */
   dropzone.addEventListener('click', () => pdfInput.click());
-  $('browse-btn').addEventListener('click', e => {
-    e.stopPropagation();
-    pdfInput.click();
-  });
+  $('browse-btn').addEventListener('click', e => { e.stopPropagation(); pdfInput.click(); });
 
   ['dragenter', 'dragover'].forEach(ev =>
     dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
@@ -1284,7 +1582,7 @@ Unit 6: AI Ethics and Safety
     state.topics = topics;
     saveState();
     renderTopics();
-    unlockStep(2);
+    unlockStep(2, true);
     setStatus(extractStatus, '✓ Extracted ' + topics.length + ' topics', 'success');
     step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -1295,7 +1593,7 @@ Unit 6: AI Ethics and Safety
     state.topics = topics;
     saveState();
     renderTopics();
-    unlockStep(2);
+    unlockStep(2, true);
     setStatus(extractStatus, '✓ Sample loaded — ' + topics.length + ' topics extracted', 'success');
     step2.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -1313,7 +1611,7 @@ Unit 6: AI Ethics and Safety
   });
 
   nextBtn.addEventListener('click', () => {
-    unlockStep(3);
+    unlockStep(3, true);
     if (!startDate.value) startDate.value = new Date().toISOString().slice(0, 10);
     if (!endDate.value) {
       const d = new Date();
@@ -1338,7 +1636,7 @@ Unit 6: AI Ethics and Safety
     state.plan = res.plan;
     saveState();
     renderPlan();
-    unlockStep(4);
+    unlockStep(4, true);
     setStatus(planStatus, '✓ Generated a ' + res.plan.length + '-day plan', 'success');
     step4.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -1349,7 +1647,7 @@ Unit 6: AI Ethics and Safety
     if (!confirm('Reset everything?')) return;
     state.topics = [];
     state.plan = [];
-    try { localStorage.removeItem('yj-study-planner'); } catch (e) {}
+    try { localStorage.removeItem('yj-study-planner-v3'); } catch (e) {}
     renderTopics();
     [step2, step3, step4].forEach(el => el.classList.add('disabled'));
     pasteInput.value = '';
@@ -1360,14 +1658,14 @@ Unit 6: AI Ethics and Safety
     step1.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  /* ---------- 10. INIT ---------- */
+  /* Init */
   loadState();
   renderTopics();
   if (state.topics.length) {
-    unlockStep(2);
+    unlockStep(2, false);
     if (state.plan.length) {
-      unlockStep(3);
-      unlockStep(4);
+      unlockStep(3, false);
+      unlockStep(4, false);
       renderPlan();
     }
   }
@@ -1375,3 +1673,4 @@ Unit 6: AI Ethics and Safety
 </script>
 </body>
 </html>
+     
